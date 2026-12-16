@@ -1,0 +1,27 @@
+{
+  "source_id": "pdf_mentorship_track_merged_2026",
+  "file_name": "ilovepdf_merged.pdf",
+  "pages": 33,
+  "language": "ru",
+  "source_sections": [
+    {
+      "section_id": "module_2_individual_mastery_system",
+      "pages": [
+        1,
+        24
+      ],
+      "status": "source_material",
+      "description": "Материалы II модуля: компетенции, качества, ревизия жизненного опыта, результаты клиентов, ценности и специализация."
+    },
+    {
+      "section_id": "mentorship_track_methodological_protocol",
+      "pages": [
+        25,
+        33
+      ],
+      "status": "methodological_reconstruction",
+      "description": "Рабочая реконструкция и формализация логики менторского трека на материале сопровождения."
+    }
+  ],
+  "provenance_note": "В базе отдельно маркируются положения исходного учебного материала и положения реконструированного протокола. Реконструкция не должна выдаваться за дословно заданную автором последовательность."
+}
