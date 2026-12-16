@@ -1,4 +1,4 @@
-# Knowledge base: mentorship track / professional identity
+# 1. Knowledge base: mentorship track / professional identity
 
 ## Состав
 - `data/concepts.json` — понятия и определения.
@@ -21,3 +21,4 @@
 4. Извлечённые сведения сопоставляются с `evidence_criteria.json`.
 5. `validation_rules.json` ограничивает преждевременные обобщения.
 6. Выводы должны сохранять ссылку на исходные фрагменты рассказа и на ID критерия.
+
