@@ -1,0 +1,80 @@
+{
+  "id": "validation_core_principles",
+  "rules": [
+    {
+      "id": "rule_practice_before_label",
+      "rule": "Сначала исследовать реальные эпизоды практики, затем формулировать обобщение.",
+      "severity": "critical",
+      "source_status": "methodological_reconstruction",
+      "source_pages": [
+        26,
+        27
+      ]
+    },
+    {
+      "id": "rule_no_competency_from_list",
+      "rule": "Не присваивать компетенцию только по готовому перечню или профессиональному стандарту; выводить её из действий и решений.",
+      "severity": "critical",
+      "source_status": "source_material_and_reconstruction",
+      "source_pages": [
+        3,
+        27
+      ]
+    },
+    {
+      "id": "rule_hypothesis_not_fact",
+      "rule": "Наблюдения ментора и реакции специалиста фиксировать как гипотезы, пока они не проверены на других случаях.",
+      "severity": "critical",
+      "source_status": "methodological_reconstruction",
+      "source_pages": [
+        27,
+        31
+      ]
+    },
+    {
+      "id": "rule_multiple_evidence_layers",
+      "rule": "Для надёжных обобщений сопоставлять независимые слои материала; один яркий случай недостаточен для вывода о специализации или даре.",
+      "severity": "critical",
+      "source_status": "methodological_reconstruction",
+      "source_pages": [
+        32
+      ]
+    },
+    {
+      "id": "rule_iterative_not_linear",
+      "rule": "Не превращать протокол в жёсткую анкету; допускать возвраты между этапами в зависимости от материала специалиста.",
+      "severity": "critical",
+      "source_status": "methodological_reconstruction",
+      "source_pages": [
+        27,
+        32
+      ]
+    },
+    {
+      "id": "rule_separate_action_and_quality",
+      "rule": "Различать обученную компетенцию и личностное качество, которое становится инструментом работы.",
+      "severity": "high",
+      "source_status": "source_material_and_reconstruction",
+      "source_pages": [
+        1,
+        4,
+        29
+      ]
+    },
+    {
+      "id": "rule_boundary_awareness",
+      "rule": "При формировании специализации отдельно фиксировать профессиональные границы и области, в которых специалист не работает.",
+      "severity": "high",
+      "source_status": "methodological_reconstruction",
+      "source_pages": [
+        29,
+        30
+      ]
+    }
+  ],
+  "non_rules": [
+    "Не задан универсальный числовой порог доказательств для всех типов выводов.",
+    "Не задано обязательное одинаковое количество встреч для каждого этапа.",
+    "Не задана обязательная линейная последовательность для каждого специалиста."
+  ]
+}
