@@ -1,0 +1,5 @@
+Base model: cointegrated/rubert-tiny2
+Model card and original author: https://huggingface.co/cointegrated/rubert-tiny2
+Declared base-model license: MIT (see original model card).
+The classifier weights are a fine-tuned derivative for three-class routing of psychologists' written reflections. This notice does not assign a license to the shared mentorship materials or the rest of the repository.
+Weights: GitHub Release guardrail-v1, file model.safetensors; exact SHA-256 and size are in weights.json.

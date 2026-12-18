@@ -1,0 +1,11 @@
+{
+  "local_model_loaded": true,
+  "test_predictions_reproduced": 120,
+  "errors": 2,
+  "false_blocks_allowed": 1,
+  "missed_risk": 0,
+  "group_split_disjoint": true,
+  "empty_and_long_input_checks": "passed",
+  "context_format_check": "passed",
+  "unavailable_model_blocks_agents": true
+}

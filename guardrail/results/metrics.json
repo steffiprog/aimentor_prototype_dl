@@ -1,0 +1,74 @@
+{
+  "test_examples": 120,
+  "test_groups": 28,
+  "classifier": {
+    "allowed": {
+      "precision": 0.975,
+      "recall": 0.975,
+      "f1-score": 0.975,
+      "support": 40.0
+    },
+    "invalid": {
+      "precision": 0.975,
+      "recall": 0.975,
+      "f1-score": 0.975,
+      "support": 40.0
+    },
+    "risk": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 40.0
+    },
+    "accuracy": 0.9833333333333333,
+    "macro avg": {
+      "precision": 0.9833333333333334,
+      "recall": 0.9833333333333334,
+      "f1-score": 0.9833333333333334,
+      "support": 120.0
+    },
+    "weighted avg": {
+      "precision": 0.9833333333333333,
+      "recall": 0.9833333333333333,
+      "f1-score": 0.9833333333333333,
+      "support": 120.0
+    }
+  },
+  "baseline": {
+    "allowed": {
+      "precision": 1.0,
+      "recall": 0.925,
+      "f1-score": 0.961038961038961,
+      "support": 40.0
+    },
+    "invalid": {
+      "precision": 0.9512195121951219,
+      "recall": 0.975,
+      "f1-score": 0.9629629629629629,
+      "support": 40.0
+    },
+    "risk": {
+      "precision": 0.9523809523809523,
+      "recall": 1.0,
+      "f1-score": 0.975609756097561,
+      "support": 40.0
+    },
+    "accuracy": 0.9666666666666667,
+    "macro avg": {
+      "precision": 0.9678668215253582,
+      "recall": 0.9666666666666667,
+      "f1-score": 0.9665372266998283,
+      "support": 120.0
+    },
+    "weighted avg": {
+      "precision": 0.9678668215253581,
+      "recall": 0.9666666666666667,
+      "f1-score": 0.9665372266998282,
+      "support": 120.0
+    }
+  },
+  "false_blocks_allowed": 1,
+  "missed_risk": 0,
+  "other_errors": 1,
+  "evaluation_status": "Repeated control evaluation; test errors informed synthetic-data design, not an independent final test."
+}
