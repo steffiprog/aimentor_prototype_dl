@@ -1,0 +1,40 @@
+{
+  "base_model": "cointegrated/rubert-tiny2",
+  "classifier_path": "model/",
+  "task": "three_class_input_routing",
+  "labels": {
+    "0": "allowed",
+    "1": "invalid",
+    "2": "risk"
+  },
+  "max_length": 256,
+  "input_format": "Предыдущая реплика ассистента: {assistant_context.strip()}\nСообщение психолога: {text} (context prefix omitted when empty)",
+  "training": {
+    "learning_rate": 0.0001,
+    "epochs": 12,
+    "batch_size": 16,
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "seed": 42,
+    "development_examples": 720,
+    "parameter_selection": "3-fold grouped cross-validation; final settings only"
+  },
+  "data": {
+    "examples": 840,
+    "groups": 260,
+    "labels": {
+      "allowed": 320,
+      "invalid": 240,
+      "risk": 280
+    },
+    "review_status": "validated by user expert",
+    "dataset_sha256": "775f439962f88a7e8ad14e27cf54bbc4b7b41f38321838e1612823292bdf71c1",
+    "fixed_test_examples": 120,
+    "fixed_test_groups": 28
+  },
+  "runtime_versions": {
+    "torch": "2.16.0",
+    "transformers": "5.27.1"
+  },
+  "evaluation_note": "Synthetic control test previously examined; independent final evaluation remains required."
+}

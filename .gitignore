@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# AI Mentor runtime artifacts
+.env.*
+!.env.example
+.DS_Store
+logs/
+orchestrator_prototype/data/identity_maps/
+guardrail/model/*.safetensors
+guardrail/model/*.part
+guardrail/training_runs/
