@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "tests_run": 17,
+  "failures": 0,
+  "errors": 0,
+  "execution": "python -m unittest discover -s orchestrator_prototype/tests -v",
+  "real_classifier": true,
+  "real_langgraph": true,
+  "external_llms": "observable stubs",
+  "external_llm_api_calls": 0,
+  "map_storage": "temporary isolated directories",
+  "tests": [
+    "test_allowed_routes_to_agents",
+    "test_invalid_stops_before_agents_and_map",
+    "test_risk_stops_before_agents_and_map",
+    "test_context_changes_route_for_identical_reply",
+    "test_blocked_history_never_reaches_later_llm_calls",
+    "test_unchecked_history_excluded",
+    "test_confirmation_saves_allowed_quote_only",
+    "test_invalid_resume_cannot_save_or_call_agents",
+    "test_risk_resume_cannot_save_or_call_agents",
+    "test_confirmation_rejects_non_command_even_if_classifier_allows",
+    "test_no_consent_does_not_save",
+    "test_existing_map_unchanged_on_blocked_turns",
+    "test_blocked_text_not_in_map_after_later_allowed_confirmation",
+    "test_blocked_quote_cannot_be_saved_later",
+    "test_logs_do_not_contain_user_content",
+    "test_missing_model_blocks_without_regex_fallback",
+    "test_long_input_is_not_silently_truncated"
+  ],
+  "versions": {
+    "langgraph": "1.3.4",
+    "langchain-core": "1.9.5",
+    "langchain-openai": "1.8.11",
+    "langgraph-checkpoint": "4.4.1",
+    "pydantic": "2.14.4",
+    "python-dotenv": "1.2.4"
+  },
+  "classification_limitation": "One unrelated request changes to allowed in confirmation context; fixed-command validation blocks it before downstream agents.",
+  "original_downloads_modified": false
+}
