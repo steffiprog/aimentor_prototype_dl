@@ -1,0 +1,8 @@
+{
+  "tests_run": 42,
+  "failures": 0,
+  "errors": 0,
+  "successful": true,
+  "llm_api_calls": 0,
+  "note": "Original guardrail checks use actual rubert-tiny2; new protocol/telemetry checks use controlled guard verdicts. All LLMs are stubs."
+}

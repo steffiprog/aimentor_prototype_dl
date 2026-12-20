@@ -36,7 +36,7 @@ class IntegrationTests(unittest.TestCase):
         self.calls = {'analyst': [], 'interviewer': []}
         self.hypothesis = False
         self.forced_quote = None
-        self.config = {'configurable': {'thread_id': uuid.uuid4().hex}}
+        self.config = {'configurable': {'thread_id': uuid.uuid4().hex}, 'metadata': {'llm_mode':'stub'}}
         self.session = self.config['configurable']['thread_id']
         self.log_file = Path(self.temp.name)/'logs/events.jsonl'
         self.map_dir = Path(self.temp.name)/'maps'

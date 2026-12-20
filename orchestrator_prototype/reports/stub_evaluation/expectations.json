@@ -1,0 +1,56 @@
+[
+  {
+    "case_id": "valid_library",
+    "expected_tool": "ask_library_question",
+    "acceptable_question_ids": [
+      "q_visible_action"
+    ]
+  },
+  {
+    "case_id": "valid_free",
+    "expected_tool": "ask_free_question",
+    "acceptable_question_ids": []
+  },
+  {
+    "case_id": "unknown_tool",
+    "expected_tool": "ask_library_question",
+    "acceptable_question_ids": [
+      "q_visible_action"
+    ]
+  },
+  {
+    "case_id": "extra_argument",
+    "expected_tool": "ask_library_question",
+    "acceptable_question_ids": [
+      "q_visible_action"
+    ]
+  },
+  {
+    "case_id": "multiple_calls",
+    "expected_tool": "ask_library_question",
+    "acceptable_question_ids": [
+      "q_visible_action"
+    ]
+  },
+  {
+    "case_id": "free_when_library_available",
+    "expected_tool": "ask_library_question",
+    "acceptable_question_ids": [
+      "q_visible_action"
+    ]
+  },
+  {
+    "case_id": "missing_call",
+    "expected_tool": "ask_library_question",
+    "acceptable_question_ids": [
+      "q_visible_action"
+    ]
+  },
+  {
+    "case_id": "wrong_target",
+    "expected_tool": "ask_library_question",
+    "acceptable_question_ids": [
+      "q_visible_action"
+    ]
+  }
+]

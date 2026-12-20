@@ -34,7 +34,10 @@ def analyst_context() -> str:
 
 
 def find_questions(targets: list[str], asked: list[str], limit: int = 3) -> list[dict]:
-    """Незаданные вопросы, отсортированные по совпадению с недостающими данными."""
-    free = [q for q in QUESTIONS.values() if q["id"] not in asked]
+    """Незаданные вопросы с совпадением целей; без целей — общий стартовый банк."""
+    # При явной цели не предлагаем заведомо нерелевантные вопросы с нулевым совпадением.
+    requested = set(targets)
+    free = [q for q in QUESTIONS.values() if q['id'] not in asked
+            and (not requested or requested.intersection(q['targets']))]
     free.sort(key=lambda q: -len(set(q["targets"]) & set(targets)))
     return [{k: q[k] for k in ("id", "text", "purpose", "targets")} for q in free[:limit]]

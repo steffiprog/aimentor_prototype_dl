@@ -1,5 +1,8 @@
 """Граф: гардрейл -> Аналитик -> (подтверждение -> карта) -> Интервьюер."""
 import json
+import time
+import uuid
+from types import SimpleNamespace
 from dataclasses import replace
 from typing import Literal
 
@@ -11,7 +14,9 @@ from langgraph.types import interrupt
 from pydantic import BaseModel, Field
 
 from . import cartographer, guardrail, knowledge, llm
-from .chronicler import log, logged
+from .chronicler import log, logged, observe_llm
+from .runtime import ObservedGraph
+from .tool_validation import LibraryQuestionArgs, FreeQuestionArgs, validate_tool_reply
 
 
 class State(MessagesState):
@@ -22,6 +27,8 @@ class State(MessagesState):
     missing: list[str]
     asked: list[str]
     hypothesis: dict | None
+    pipeline_error: str | None
+    last_tool_result: dict | None
 
 
 class Hypothesis(BaseModel):
@@ -37,13 +44,13 @@ class Analysis(BaseModel):
     hypothesis: Hypothesis | None = Field(description="null, если данных мало")
 
 
-@tool
+@tool(args_schema=LibraryQuestionArgs)
 def ask_library_question(question_id: str, text: str) -> str:
     """Задать вопрос из библиотеки. text: вопрос, адаптированный к рассказу."""
     return text
 
 
-@tool
+@tool(args_schema=FreeQuestionArgs)
 def ask_free_question(text: str) -> str:
     """Задать свой вопрос, только если ни один из библиотеки не подходит."""
     return text
@@ -71,6 +78,7 @@ def assistant_context(state: State) -> str:
 
 def check_message(message, context: str):
     decision = guardrail.classify_detailed(message.content, context)
+    log(None, 'guardrail_decision', verdict=decision.label, guardrail_reason=decision.reason)
     checked = message.model_copy(update={'additional_kwargs': {
         **message.additional_kwargs,
         'blocked': decision.label != 'allowed',
@@ -84,12 +92,12 @@ def guard_node(state: State):
     message = state['messages'][-1]
     if message.type != 'human':
         return {'verdict': 'invalid', 'guardrail_reason': 'expected_user_message',
-                'hypothesis': None, 'messages': [message.model_copy(update={
+                'hypothesis': None, 'pipeline_error': None, 'last_tool_result': None, 'messages': [message.model_copy(update={
                     'additional_kwargs': {**message.additional_kwargs, 'blocked': True}})]}
     decision, checked = check_message(message, assistant_context(state))
     # Сохраняем тот же id: add_messages заменяет запись, а не оставляет исходную копию.
     return {'verdict': decision.label, 'guardrail_reason': decision.reason,
-            'hypothesis': None, 'messages': [checked]}
+            'hypothesis': None, 'pipeline_error': None, 'last_tool_result': None, 'messages': [checked]}
 
 
 @logged('fix_request')
@@ -125,8 +133,19 @@ def analyst_node(state: State):
               f"База знаний: {knowledge.analyst_context()}\n"
               f"Текущий этап: {state['stage_id']}\n"
               f"Уже в карте: {json.dumps(card, ensure_ascii=False)}")
-    model = llm.analyst_llm().with_structured_output(Analysis, method="json_schema")
-    result = model.invoke([SystemMessage(prompt), *fresh_dialog(state)])
+    try:
+        base_model = llm.analyst_llm()
+        model = base_model.with_structured_output(Analysis, method='json_schema', include_raw=True)
+        response = observe_llm(state['session_id'], 'analyst', base_model,
+                               lambda: model.invoke([SystemMessage(prompt), *fresh_dialog(state)]))
+        if isinstance(response, dict) and 'parsed' in response:
+            if response.get('parsing_error'):
+                raise ValueError('Некорректный структурированный ответ')
+            response = response['parsed']
+        result = response if isinstance(response, Analysis) else Analysis.model_validate(response)
+    except Exception as error:
+        log(state['session_id'], 'component_error', role='analyst', error_type=type(error).__name__)
+        return {'hypothesis': None, 'pipeline_error': 'analyst_response_error'}
 
     # Проверки кодом: раздел существует, цитата есть в словах психолога, не дубль
     said = " ".join(m.content for m in fresh_dialog(state, 50) if m.type == "human")
@@ -160,60 +179,122 @@ def confirm_node(state: State):
     agreed = answer.strip().lower() == 'да'
     log(state['session_id'], 'consent', agreed=agreed)
     if agreed:
-        cartographer.save_to_map(state['session_id'], **h)
-        log(state['session_id'], 'tool_call', tool='save_to_map', ok=True)
+        execution_id = uuid.uuid4().hex
+        started = time.perf_counter()
+        try:
+            cartographer.save_to_map(state['session_id'], **h)
+        except Exception as error:
+            log(state['session_id'], 'tool_execution', tool='save_to_map', source='consent',
+                execution_id=execution_id, execution_success=False, error_type=type(error).__name__,
+                elapsed_ms=round((time.perf_counter()-started)*1000,3))
+            update['pipeline_error'] = 'map_write_error'
+            return update
+        log(state['session_id'], 'tool_execution', tool='save_to_map', source='consent',
+            execution_id=execution_id, execution_success=True,
+            elapsed_ms=round((time.perf_counter()-started)*1000,3))
     return update
 
 
-@logged("interviewer")
+def execute_question(state, tool_name, args, source):
+    """Исполняем только инструмент из явного реестра, после валидации."""
+    registry = {'ask_library_question': ask_library_question, 'ask_free_question': ask_free_question}
+    started = time.perf_counter()
+    execution_id = uuid.uuid4().hex
+    try:
+        text = registry[tool_name].invoke(args)
+        if not isinstance(text, str) or not text.strip():
+            raise ValueError('Пустой результат инструмента')
+    except Exception as error:
+        log(state['session_id'], 'tool_execution', tool=tool_name, source=source,
+            execution_id=execution_id, execution_success=False, error_type=type(error).__name__,
+            elapsed_ms=round((time.perf_counter()-started)*1000,3))
+        return None
+    log(state['session_id'], 'tool_execution', tool=tool_name, source=source,
+        execution_id=execution_id, execution_success=True,
+        elapsed_ms=round((time.perf_counter()-started)*1000,3))
+    return text
+
+
+@logged('interviewer')
 def interviewer_node(state: State):
-    candidates = knowledge.find_questions(state["missing"], state["asked"])
-    stage = knowledge.STAGES[state["stage_id"]]
-    prompt = ("Ты Интервьюер. Задай ровно один открытый вопрос без оценок и выводов.\n"
+    candidates = knowledge.find_questions(state['missing'], state['asked'])
+    stage = knowledge.STAGES[state['stage_id']]
+    prompt = ('Ты Интервьюер. Задай ровно один открытый вопрос без оценок и выводов. '
+              'Верни ровно один вызов инструмента. Если библиотека непуста, используй '
+              'ask_library_question с одним из показанных question_id. '
+              'ask_free_question разрешен только при пустой библиотеке.\n'
               f"Этап: {stage['name']}. Цель: {stage['goal']}\n"
-              f"Примеры вопросов этапа: {stage['working_questions']}\n"
               f"Не хватает: {state['missing']}\n"
               f"Библиотека: {json.dumps(candidates, ensure_ascii=False)}")
-    model = llm.interviewer_llm().bind_tools(
-        [ask_library_question, ask_free_question], tool_choice="required")
-    reply = model.invoke([SystemMessage(prompt), *fresh_dialog(state, 6)])
+    try:
+        base_model = llm.interviewer_llm()
+        tools = [ask_library_question] if candidates else [ask_free_question]
+        model = base_model.bind_tools(tools, tool_choice='required')
+        reply = observe_llm(state['session_id'], 'interviewer', base_model,
+                            lambda: model.invoke([SystemMessage(prompt), *fresh_dialog(state,6)]))
+    except Exception as error:
+        log(state['session_id'], 'component_error', role='interviewer', error_type=type(error).__name__)
+        return {'pipeline_error':'interviewer_response_error',
+                'messages':[AIMessage('Не удалось получить вопрос. Попробуйте позже.', additional_kwargs={'blocked':True})]}
 
-    call = reply.tool_calls[0] if reply.tool_calls else None
-    args = call["args"] if call else {}
-    name = call["name"] if call else None
-    ids = {q["id"] for q in candidates}
-    ok = bool(args.get("text")) and (name == "ask_free_question" or
-                                     args.get("question_id") in ids)
-    log(state["session_id"], "tool_call", tool=name, args=args, ok=ok)
-
-    asked = list(state["asked"])
-    if ok:
-        text = args["text"]
-        if name == "ask_library_question":
-            asked.append(args["question_id"])
-    elif candidates:  # запасной вариант при неверном вызове
-        text = candidates[0]["text"]
-        asked.append(candidates[0]["id"])
+    decision = validate_tool_reply(reply, {q['id'] for q in candidates},
+                                   set(state['asked']), set(knowledge.QUESTIONS))
+    log(state['session_id'], 'tool_validation', **decision.telemetry())
+    source = 'model'
+    if decision.accepted:
+        name, args = decision.tool, decision.args
     else:
-        text = stage["working_questions"][0]
-    return {"messages": [AIMessage(text)], "asked": asked}
+        source = 'fallback'
+        if candidates:
+            name = 'ask_library_question'
+            args = {'question_id':candidates[0]['id'], 'text':candidates[0]['text']}
+        else:
+            name = 'ask_free_question'
+            args = {'text':stage['working_questions'][0]}
+        log(state['session_id'], 'tool_fallback', tool=name, source=source,
+            validation_reason=decision.reason)
+    # Запасное действие проходит те же схемы и правила, а не обходит валидатор.
+    checked = validate_tool_reply(SimpleNamespace(tool_calls=[{'name':name,'args':args}], invalid_tool_calls=[]),
+                                  {q['id'] for q in candidates}, set(state['asked']), set(knowledge.QUESTIONS))
+    text = execute_question(state, name, checked.args, source) if checked.accepted else None
+    delivered = text is not None
+    log(state['session_id'], 'question_delivery', tool=name, source=source,
+        question_id=checked.safe_question_id, fallback_used=source=='fallback', question_delivered=delivered)
+    outcome = {'model_call_accepted':decision.accepted, 'validation_reason':decision.reason,
+               'source':source, 'question_delivered':delivered}
+    if not delivered:
+        return {'pipeline_error':'question_execution_error', 'last_tool_result':outcome,
+                'messages':[AIMessage('Не удалось подготовить вопрос. Попробуйте позже.', additional_kwargs={'blocked':True})]}
+    asked = list(state['asked'])
+    if name == 'ask_library_question':
+        asked.append(checked.args['question_id'])
+    return {'messages':[AIMessage(text)], 'asked':asked, 'last_tool_result':outcome}
+
+
+@logged('service_error')
+def service_error_node(state: State):
+    if state.get('pipeline_error') == 'map_write_error':
+        text = 'Не удалось подтвердить сохранение. Проверьте текущую карту перед повторной записью.'
+    else:
+        text = 'Обработка временно недоступна. Новые записи не созданы.'
+    return {'messages':[AIMessage(text, additional_kwargs={'blocked':True})]}
 
 
 def build_graph():
     g = StateGraph(State)
     for name, node in [("guard", guard_node), ("invalid", invalid_node),
                        ("risk", risk_node), ("analyst", analyst_node),
-                       ("confirm", confirm_node), ("interviewer", interviewer_node)]:
+                       ("confirm", confirm_node), ("interviewer", interviewer_node), ("service_error", service_error_node)]:
         g.add_node(name, node)
     g.add_edge(START, "guard")
     g.add_conditional_edges("guard", lambda s: s["verdict"],
                             {"allowed": "analyst", "invalid": "invalid", "risk": "risk"})
     g.add_conditional_edges("analyst",
-                            lambda s: "confirm" if s["hypothesis"] else "interviewer",
-                            ["confirm", "interviewer"])
-    g.add_conditional_edges('confirm', lambda s: s['verdict'],
-                            {'allowed': 'interviewer', 'invalid': 'invalid', 'risk': 'risk'})
-    for last in ("invalid", "risk", "interviewer"):
+                            lambda s: "service_error" if s.get("pipeline_error") else ("confirm" if s["hypothesis"] else "interviewer"),
+                            ["confirm", "interviewer", "service_error"])
+    g.add_conditional_edges('confirm', lambda s: 'service_error' if s.get('pipeline_error') else s['verdict'],
+                            {'allowed':'interviewer', 'invalid':'invalid', 'risk':'risk', 'service_error':'service_error'})
+    for last in ("invalid", "risk", "interviewer", "service_error"):
         g.add_edge(last, END)
     # InMemorySaver живёт до перезапуска; для интерфейса замените на SqliteSaver
-    return g.compile(checkpointer=InMemorySaver())
+    return ObservedGraph(g.compile(checkpointer=InMemorySaver()))

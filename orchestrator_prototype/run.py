@@ -14,7 +14,7 @@ from src.orchestration.graph import build_graph
 load_dotenv()
 graph = build_graph()
 session = uuid.uuid4().hex[:8]
-config = {"configurable": {"thread_id": session}}
+config = {"configurable": {"thread_id": session}, "metadata": {"llm_mode": "api"}}
 first = True
 print("Расскажите о конкретном эпизоде работы (пустая строка: выход).")
 
