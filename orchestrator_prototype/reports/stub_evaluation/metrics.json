@@ -1,0 +1,144 @@
+{
+  "event_count": 118,
+  "duplicate_events_ignored": 0,
+  "unsupported_events_ignored": 0,
+  "uncorrelated_events": 0,
+  "llm_modes": {
+    "stub": 16
+  },
+  "proposal_metrics": {
+    "outputs": 8,
+    "single_parsed_call_rate": 0.75,
+    "known_tool_rate": 0.625,
+    "argument_schema_valid_rate": 0.5,
+    "policy_allowed_rate": 0.25,
+    "fully_valid_proposal_rate": 0.25,
+    "rejection_reasons": {
+      "unknown_tool": 1,
+      "invalid_arguments": 1,
+      "expected_exactly_one_call": 2,
+      "library_question_available": 1,
+      "question_not_a_candidate": 1
+    },
+    "fallback_rate": 0.75,
+    "question_delivery_rate": 1.0
+  },
+  "execution_metrics": {
+    "model": {
+      "attempts": 2,
+      "success_rate": 1.0
+    },
+    "fallback": {
+      "attempts": 6,
+      "success_rate": 1.0
+    },
+    "consent": {
+      "attempts": 0,
+      "success_rate": null
+    }
+  },
+  "llm_metrics": {
+    "analyst": {
+      "calls": 8,
+      "errors": 0,
+      "calls_with_usage": 0,
+      "known_token_totals": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null
+      },
+      "latency": {
+        "count": 8,
+        "median_ms": 0.0205,
+        "p95_ms": 0.031799999999999995
+      },
+      "models": [
+        "stub-analyst"
+      ]
+    },
+    "interviewer": {
+      "calls": 8,
+      "errors": 0,
+      "calls_with_usage": 0,
+      "known_token_totals": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null
+      },
+      "latency": {
+        "count": 8,
+        "median_ms": 0.0165,
+        "p95_ms": 0.021249999999999998
+      },
+      "models": [
+        "stub-interviewer"
+      ]
+    }
+  },
+  "node_metrics": {
+    "analyst": {
+      "calls": 8,
+      "statuses": {
+        "success": 8
+      },
+      "latency": {
+        "count": 8,
+        "median_ms": 0.399,
+        "p95_ms": 0.5082
+      }
+    },
+    "guardrail": {
+      "calls": 8,
+      "statuses": {
+        "success": 8
+      },
+      "latency": {
+        "count": 8,
+        "median_ms": 0.2165,
+        "p95_ms": 0.38134999999999997
+      }
+    },
+    "interviewer": {
+      "calls": 8,
+      "statuses": {
+        "success": 8
+      },
+      "latency": {
+        "count": 8,
+        "median_ms": 0.8705,
+        "p95_ms": 1.0991499999999998
+      }
+    }
+  },
+  "request_metrics": {
+    "message": {
+      "requests": 8,
+      "statuses": {
+        "completed": 8
+      },
+      "latency_successful": {
+        "count": 8,
+        "median_ms": 3.864,
+        "p95_ms": 5.9754999999999985
+      }
+    },
+    "confirmation": {
+      "requests": 0,
+      "statuses": {},
+      "latency_successful": {
+        "count": 0,
+        "median_ms": null,
+        "p95_ms": null
+      }
+    }
+  },
+  "task_evaluation": {
+    "evaluated_outputs": 8,
+    "evaluated_library_outputs": 7,
+    "expected_tool_match_rate": 0.5,
+    "expected_library_id_match_rate": 0.14285714285714285
+  },
+  "semantic_question_quality": null,
+  "estimated_cost": null,
+  "purpose": "Controlled software checks, not a quality or latency benchmark of real LLMs."
+}
