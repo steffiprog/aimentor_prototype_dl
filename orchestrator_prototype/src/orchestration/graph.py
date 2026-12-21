@@ -129,7 +129,14 @@ def risk_node(state: State):
 def analyst_node(state: State):
     card = cartographer.load_map(state["session_id"])
     prompt = ("Ты Аналитик. По рассказу психолога выдели не более одной гипотезы "
-              "и перечисли недостающие данные. Соблюдай правила базы знаний.\n"
+              "и перечисли недостающие данные. Соблюдай правила базы знаний. "
+              "Для hypothesis.section используй только точный код из sections базы знаний. "
+              "В hypothesis.quote приведи непрерывную дословную цитату из сообщения психолога, "
+              "без исправлений, многоточий и объединения разных фрагментов. "
+              "Одиночный эпизод допускает только предварительное наблюдение со статусом "
+              "single_observation, если это разрешено правилами соответствующей категории. "
+              "Не приписывай устойчивые качества по одному эпизоду. Если оснований нет, "
+              "верни hypothesis=null и укажи недостающие цели из базы знаний.\n"
               f"База знаний: {knowledge.analyst_context()}\n"
               f"Текущий этап: {state['stage_id']}\n"
               f"Уже в карте: {json.dumps(card, ensure_ascii=False)}")
@@ -153,6 +160,11 @@ def analyst_node(state: State):
     saved = {item["statement"] for items in card.values() for item in items}
     valid = (h and h.section in knowledge.SECTIONS and h.quote and h.quote in said
              and h.statement not in saved)
+    reason = ('no_hypothesis' if h is None else
+              'unknown_section' if h.section not in knowledge.SECTIONS else
+              'quote_not_found' if not h.quote or h.quote not in said else
+              'duplicate_statement' if h.statement in saved else 'accepted')
+    log(state['session_id'], 'analysis_validation', accepted=bool(valid), validation_reason=reason)
     return {"hypothesis": h.model_dump() if valid else None,
             "missing": result.missing_targets,
             "stage_id": result.stage_id if result.stage_id in knowledge.STAGES

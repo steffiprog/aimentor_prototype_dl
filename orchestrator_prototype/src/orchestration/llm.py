@@ -7,12 +7,13 @@ from langchain_openai import ChatOpenAI
 
 @lru_cache(maxsize=1)
 def analyst_llm():
-    # Для Gemini 3.x temperature не передаём
+    model = os.getenv('ANALYST_MODEL', 'gemma-4-26b-a4b-it')
+    # Gemma отклоняет thinking/reasoning параметры; для Gemini сохраняем low.
+    options = {} if model.startswith('gemma-') else {'reasoning_effort': 'low'}
     return ChatOpenAI(
         base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
         api_key=os.environ["GEMINI_API_KEY"],
-        model=os.getenv("ANALYST_MODEL", "gemini-3.8-flash"),
-        reasoning_effort="low", timeout=30, max_retries=2)
+        model=model, timeout=30, max_retries=2, **options)
 
 
 @lru_cache(maxsize=1)
