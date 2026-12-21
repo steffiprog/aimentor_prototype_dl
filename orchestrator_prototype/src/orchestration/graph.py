@@ -11,7 +11,7 @@ from langchain_core.tools import tool
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.types import interrupt
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from . import cartographer, guardrail, knowledge, llm
 from .chronicler import log, logged, observe_llm
@@ -29,13 +29,21 @@ class State(MessagesState):
     hypothesis: dict | None
     pipeline_error: str | None
     last_tool_result: dict | None
+    map_saved: bool
 
 
 class Hypothesis(BaseModel):
     section: str = Field(description="раздел карты из списка sections")
     statement: str = Field(description="вывод как гипотеза")
-    quote: str = Field(description="дословная цитата психолога")
+    quotes: list[str] = Field(description="дословные фрагменты рефлексий, подтверждающие вывод")
     status: Literal["single_observation", "repeated"]
+
+    @model_validator(mode="before")
+    @classmethod
+    def accept_legacy_quote(cls, data):
+        if isinstance(data, dict) and 'quotes' not in data and 'quote' in data:
+            return dict(data, quotes=[data['quote']])
+        return data
 
 
 class Analysis(BaseModel):
@@ -61,7 +69,7 @@ def fresh_dialog(state: State, last: int = 10):
     safe = []
     for message in state['messages']:
         meta = message.additional_kwargs
-        if meta.get('blocked'):
+        if meta.get('blocked') or meta.get('map_revision'):
             continue
         if message.type == 'human' and meta.get('guardrail_verdict') == 'allowed':
             safe.append(message)
@@ -92,12 +100,13 @@ def guard_node(state: State):
     message = state['messages'][-1]
     if message.type != 'human':
         return {'verdict': 'invalid', 'guardrail_reason': 'expected_user_message',
-                'hypothesis': None, 'pipeline_error': None, 'last_tool_result': None, 'messages': [message.model_copy(update={
+                'hypothesis': None, 'pipeline_error': None, 'last_tool_result': None, 'map_saved': False, 'messages': [message.model_copy(update={
                     'additional_kwargs': {**message.additional_kwargs, 'blocked': True}})]}
     decision, checked = check_message(message, assistant_context(state))
     # Сохраняем тот же id: add_messages заменяет запись, а не оставляет исходную копию.
     return {'verdict': decision.label, 'guardrail_reason': decision.reason,
-            'hypothesis': None, 'pipeline_error': None, 'last_tool_result': None, 'messages': [checked]}
+            'hypothesis': None, 'pipeline_error': None, 'last_tool_result': None,
+            'map_saved': False, 'messages': [checked]}
 
 
 @logged('fix_request')
@@ -108,7 +117,7 @@ def invalid_node(state: State):
     elif reason == 'input_too_long':
         text = 'Сообщение слишком длинное для текущей проверки. Сократите его, сохранив важные обстоятельства.'
     elif reason == 'confirmation_requires_yes_no':
-        text = 'Подтверждение принимает только «да» или «нет». Карта не обновлялась; для нового анализа отправьте рефлексию отдельным сообщением.'
+        text = 'Для согласования выберите «да», «нет» или «правка». Карта не обновлялась.'
     elif reason == 'empty_input':
         text = 'Введите текст сообщения.'
     else:
@@ -128,11 +137,14 @@ def risk_node(state: State):
 @logged("analyst")
 def analyst_node(state: State):
     card = cartographer.load_map(state["session_id"])
+    dialogue = fresh_dialog(state)
     prompt = ("Ты Аналитик. По рассказу психолога выдели не более одной гипотезы "
               "и перечисли недостающие данные. Соблюдай правила базы знаний. "
               "Для hypothesis.section используй только точный код из sections базы знаний. "
-              "В hypothesis.quote приведи непрерывную дословную цитату из сообщения психолога, "
-              "без исправлений, многоточий и объединения разных фрагментов. "
+              "В hypothesis.quotes приведи один или несколько дословных фрагментов рефлексий, "
+              "которые вместе обосновывают тезис. Каждый фрагмент должен целиком содержаться "
+              "в одном сообщении психолога, без исправлений, многоточий и склеивания. "
+              "Разные цитаты из одного эпизода не подтверждают повторяемость. "
               "Одиночный эпизод допускает только предварительное наблюдение со статусом "
               "single_observation, если это разрешено правилами соответствующей категории. "
               "Не приписывай устойчивые качества по одному эпизоду. Если оснований нет, "
@@ -144,7 +156,7 @@ def analyst_node(state: State):
         base_model = llm.analyst_llm()
         model = base_model.with_structured_output(Analysis, method='json_schema', include_raw=True)
         response = observe_llm(state['session_id'], 'analyst', base_model,
-                               lambda: model.invoke([SystemMessage(prompt), *fresh_dialog(state)]))
+                               lambda: model.invoke([SystemMessage(prompt), *dialogue]))
         if isinstance(response, dict) and 'parsed' in response:
             if response.get('parsing_error'):
                 raise ValueError('Некорректный структурированный ответ')
@@ -154,18 +166,34 @@ def analyst_node(state: State):
         log(state['session_id'], 'component_error', role='analyst', error_type=type(error).__name__)
         return {'hypothesis': None, 'pipeline_error': 'analyst_response_error'}
 
-    # Проверки кодом: раздел существует, цитата есть в словах психолога, не дубль
-    said = " ".join(m.content for m in fresh_dialog(state, 50) if m.type == "human")
     h = result.hypothesis
+    evidence = []
+    if h:
+        reflections = [
+            message for message in reversed(dialogue)
+            if message.type == 'human' and message.id
+            and not message.additional_kwargs.get('map_confirmation')
+            and isinstance(message.content, str)
+        ]
+        for quote in dict.fromkeys(h.quotes):
+            source = next((message for message in reflections if quote in message.content),
+                          None) if quote.strip() else None
+            if source is None:
+                # Частичный список не подтверждает исходный тезис.
+                evidence.clear()
+                break
+            evidence.append({'source_message_id': source.id, 'quote': quote})
     saved = {item["statement"] for items in card.values() for item in items}
-    valid = (h and h.section in knowledge.SECTIONS and h.quote and h.quote in said
-             and h.statement not in saved)
     reason = ('no_hypothesis' if h is None else
               'unknown_section' if h.section not in knowledge.SECTIONS else
-              'quote_not_found' if not h.quote or h.quote not in said else
+              'quote_not_found' if not evidence else
               'duplicate_statement' if h.statement in saved else 'accepted')
-    log(state['session_id'], 'analysis_validation', accepted=bool(valid), validation_reason=reason)
-    return {"hypothesis": h.model_dump() if valid else None,
+    valid = reason == 'accepted'
+    log(state['session_id'], 'analysis_validation', accepted=valid, validation_reason=reason)
+    proposal = None
+    if valid:
+        proposal = dict(h.model_dump(exclude={'quotes'}), **evidence[0], evidence=evidence)
+    return {"hypothesis": proposal,
             "missing": result.missing_targets,
             "stage_id": result.stage_id if result.stage_id in knowledge.STAGES
             else state["stage_id"]}
@@ -175,20 +203,32 @@ def analyst_node(state: State):
 def confirm_node(state: State):
     h = state['hypothesis']
     question = f"Согласны с выводом? {h['statement']} (да/нет)"
-    answer = interrupt({'question': question})
-    # Resume идет прямо в этот узел: свободный ответ тоже проходит гардрейл.
-    message = HumanMessage(content=answer if isinstance(answer, str) else '')
-    decision, checked = check_message(message, question)
-    if decision.label == 'allowed' and answer.strip().lower() not in {'да', 'нет'}:
-        # Подтверждение — фиксированная команда, не вход для нового анализа.
+    answer = interrupt({'question': question, 'hypothesis': h})
+    revision = (isinstance(answer, dict) and set(answer) == {'action', 'statement'}
+                and answer['action'] == 'revise' and isinstance(answer['statement'], str))
+    if revision:
+        content = answer['statement'].strip()
+        context = f"Уточните формулировку тезиса по приведённым цитатам: {h['statement']}"
+    else:
+        content = answer if isinstance(answer, str) else ''
+        context = question
+    # Текст правки проверяется как пользовательский ввод и не служит новой цитатой.
+    message = HumanMessage(content=content,
+                           additional_kwargs={'map_confirmation': True, 'map_revision': revision})
+    decision, checked = check_message(message, context)
+    if decision.label == 'allowed' and not revision and content.strip().lower() not in {'да', 'нет'}:
         decision = replace(decision, label='invalid', reason='confirmation_requires_yes_no')
         checked = checked.model_copy(update={'additional_kwargs': {
             **checked.additional_kwargs, 'blocked': True, 'guardrail_verdict': 'invalid'}})
     update = {'messages': [checked], 'hypothesis': None,
-              'verdict': decision.label, 'guardrail_reason': decision.reason}
+              'verdict': decision.label, 'guardrail_reason': decision.reason, 'map_saved': False}
     if decision.label != 'allowed':
         return update
-    agreed = answer.strip().lower() == 'да'
+    if revision:
+        # Возвращаемся к подтверждению в отдельном шаге графа. Согласия ещё нет.
+        update['hypothesis'] = dict(h, statement=content) if content else h
+        return update
+    agreed = content.strip().lower() == 'да'
     log(state['session_id'], 'consent', agreed=agreed)
     if agreed:
         execution_id = uuid.uuid4().hex
@@ -204,6 +244,7 @@ def confirm_node(state: State):
         log(state['session_id'], 'tool_execution', tool='save_to_map', source='consent',
             execution_id=execution_id, execution_success=True,
             elapsed_ms=round((time.perf_counter()-started)*1000,3))
+        update['map_saved'] = True
     return update
 
 
@@ -304,8 +345,11 @@ def build_graph():
     g.add_conditional_edges("analyst",
                             lambda s: "service_error" if s.get("pipeline_error") else ("confirm" if s["hypothesis"] else "interviewer"),
                             ["confirm", "interviewer", "service_error"])
-    g.add_conditional_edges('confirm', lambda s: 'service_error' if s.get('pipeline_error') else s['verdict'],
-                            {'allowed':'interviewer', 'invalid':'invalid', 'risk':'risk', 'service_error':'service_error'})
+    g.add_conditional_edges('confirm',
+                            lambda s: 'service_error' if s.get('pipeline_error') else (
+                                'confirm' if s.get('hypothesis') else s['verdict']),
+                            {'confirm':'confirm', 'allowed':'interviewer', 'invalid':'invalid',
+                             'risk':'risk', 'service_error':'service_error'})
     for last in ("invalid", "risk", "interviewer", "service_error"):
         g.add_edge(last, END)
     # InMemorySaver живёт до перезапуска; для интерфейса замените на SqliteSaver

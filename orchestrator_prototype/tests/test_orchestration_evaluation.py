@@ -11,6 +11,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 from langgraph.types import Command
 
 from guardrail.inference import Decision
+from orchestrator_prototype.run import run_session
 from orchestrator_prototype.src.orchestration import graph as module
 from orchestrator_prototype.src.orchestration import chronicler
 from orchestrator_prototype.src.orchestration.evaluation import summarize
@@ -30,6 +31,7 @@ class EvaluationIntegrationTests(unittest.TestCase):
         self.fail_role = None
         self.parse_error = False
         self.make_hypothesis = False
+        self.forced_quotes = None
         self.response = self.tool_reply()
         patch.object(chronicler,'LOG_FILE',self.log_file).start()
         patch.object(module.cartographer,'MAP_DIR',Path(self.temp.name)/'maps').start()
@@ -44,9 +46,11 @@ class EvaluationIntegrationTests(unittest.TestCase):
                 if owner.fail_role == 'analyst':raise TimeoutError('PRIVATE_SECRET_ERROR')
                 hypothesis = None
                 if owner.make_hypothesis:
-                    quote = next(m.content for m in reversed(messages) if m.type=='human')
+                    quotes = owner.forced_quotes
+                    if quotes is None:
+                        quotes = [next(m.content for m in reversed(messages) if m.type == 'human')]
                     hypothesis = module.Hypothesis(section=module.knowledge.SECTIONS[0],
-                        statement='Предварительное наблюдение',quote=quote,status='single_observation')
+                        statement='Предварительное наблюдение', quotes=quotes, status='single_observation')
                 parsed = module.Analysis(stage_id='stage_02_practice_research',missing_targets=owner.targets,hypothesis=hypothesis)
                 return {'raw':AIMessage(content='PRIVATE_RAW',usage_metadata={'input_tokens':10,'output_tokens':5,'total_tokens':15}),
                         'parsed':None if owner.parse_error else parsed,
@@ -175,7 +179,13 @@ class EvaluationIntegrationTests(unittest.TestCase):
         self.make_hypothesis=True
         result=self.invoke()
         self.assertIn('__interrupt__',result)
-        self.graph.invoke(Command(resume='да'),self.config)
+        proposal = result['__interrupt__'][0].value['hypothesis']
+        self.assertEqual(proposal['quote'], 'PRIVATE_REFLECTION')
+        self.assertEqual(module.cartographer.load_map(self.session), {})
+        result = self.graph.invoke(Command(resume='да'), self.config)
+        self.assertTrue(result['map_saved'])
+        self.assertEqual(module.cartographer.load_map(self.session)[proposal['section']][0]['quote'],
+                         proposal['quote'])
         ends=self.events('request_end')
         self.assertEqual([e['phase'] for e in ends],['message','confirmation'])
         self.assertEqual(ends[0]['status'],'awaiting_confirmation')
@@ -183,6 +193,93 @@ class EvaluationIntegrationTests(unittest.TestCase):
         writes=[e for e in self.events('tool_execution') if e['tool']=='save_to_map']
         self.assertEqual(len(writes),1)
         self.assertEqual(writes[0]['source'],'consent')
+
+    def test_rejecting_proposal_keeps_map_empty(self):
+        self.make_hypothesis = True
+        self.assertIn('__interrupt__', self.invoke())
+        result = self.graph.invoke(Command(resume='нет'), self.config)
+        self.assertFalse(result['map_saved'])
+        self.assertEqual(module.cartographer.load_map(self.session), {})
+
+    def test_retrying_save_keeps_one_entry(self):
+        self.make_hypothesis = True
+        proposal = self.invoke()['__interrupt__'][0].value['hypothesis']
+        self.graph.invoke(Command(resume='да'), self.config)
+        module.cartographer.save_to_map(self.session, **proposal)
+        card = module.cartographer.load_map(self.session)
+        self.assertEqual(len(card[proposal['section']]), 1)
+
+    def test_saving_multiple_quotes_links_each_reflection(self):
+        first = self.invoke()
+        source = next(message for message in first['messages'] if message.type == 'human')
+        self.make_hypothesis = True
+        next_message = HumanMessage(content='Вторая рефлексия', id='second-reflection')
+        self.forced_quotes = [source.content, next_message.content]
+        result = self.graph.invoke({'messages': [next_message]}, self.config)
+        proposal = result['__interrupt__'][0].value['hypothesis']
+        expected = [{'source_message_id': source.id, 'quote': source.content},
+                    {'source_message_id': next_message.id, 'quote': next_message.content}]
+        self.assertEqual(proposal['evidence'], expected)
+        self.assertEqual(module.cartographer.load_map(self.session), {})
+        self.graph.invoke(Command(resume='да'), self.config)
+        card = module.cartographer.load_map(self.session)
+        self.assertEqual(card[proposal['section']][0]['evidence'], expected)
+        self.assertEqual(card[proposal['section']][0]['source_message_id'], source.id)
+
+    def test_one_invalid_quote_rejects_the_whole_proposal(self):
+        self.invoke()
+        self.make_hypothesis = True
+        self.forced_quotes = ['PRIVATE_REFLECTION', 'PRIVATE_REFLECTION Вторая']
+        result = self.graph.invoke({'messages': [HumanMessage(content='Вторая рефлексия')]}, self.config)
+        self.assertFalse(result.get('__interrupt__'))
+        self.assertEqual(self.events('analysis_validation')[-1]['validation_reason'], 'quote_not_found')
+        self.assertEqual(module.cartographer.load_map(self.session), {})
+
+    def test_console_previews_quote_and_reads_only_saved_entries(self):
+        self.make_hypothesis = True
+        self.forced_quotes = ['Первый фрагмент', 'Второй фрагмент']
+        revised = 'В этом эпизоде психолог уточнил обстоятельства.'
+        answers = ['Первый фрагмент. Второй фрагмент.', 'правка', revised, '/map', 'да', '/map', '']
+        with patch('builtins.input', side_effect=answers), patch('builtins.print') as printed:
+            run_session(self.graph, self.session)
+        messages = [str(call.args[0]) for call in printed.call_args_list if call.args]
+        preview = messages.index('Предложение для карты')
+        empty = messages.index('В карте текущей сессии пока нет записей.')
+        saved = messages.index('Карта профессиональной идентичности')
+        self.assertLess(preview, empty)
+        self.assertLess(empty, saved)
+        self.assertIn(f'Тезис — {revised}', messages[preview:empty])
+        self.assertIn(f'Тезис — {revised}', messages[saved:])
+        for label in ('Цитата 1 — «Первый фрагмент»', 'Цитата 2 — «Второй фрагмент»'):
+            self.assertIn(label, messages[preview:empty])
+            self.assertIn(label, messages[saved:])
+
+    def test_revision_requires_a_new_decision_and_preserves_evidence(self):
+        self.make_hypothesis = True
+        initial = self.invoke()['__interrupt__'][0].value['hypothesis']
+        revised = 'Уточнённая формулировка'
+        result = self.graph.invoke(
+            Command(resume={'action': 'revise', 'statement': revised}), self.config)
+        self.assertFalse(result['map_saved'])
+        self.assertEqual(self.events('consent'), [])
+        self.assertEqual(module.cartographer.load_map(self.session), {})
+        self.assertEqual(result['__interrupt__'][0].value['hypothesis'], dict(initial, statement=revised))
+        denied = self.graph.invoke(Command(resume='нет'), self.config)
+        self.assertFalse(denied['map_saved'])
+        self.assertEqual(module.cartographer.load_map(self.session), {})
+
+    def test_risk_in_revision_routes_to_guardrail_and_cannot_save(self):
+        self.make_hypothesis = True
+        self.invoke()
+        with patch.object(module.guardrail, 'classify_detailed',
+                          return_value=Decision('risk', {}, 'stub_verdict')) as guard:
+            result = self.graph.invoke(
+                Command(resume={'action': 'revise', 'statement': 'REFLECTION_REVISION'}), self.config)
+        self.assertEqual(guard.call_args.args[0], 'REFLECTION_REVISION')
+        self.assertEqual(result['verdict'], 'risk')
+        self.assertFalse(result.get('__interrupt__'))
+        self.assertEqual(module.cartographer.load_map(self.session), {})
+        self.assertEqual(self.events('consent'), [])
 
     def test_missing_usage_is_null_not_zero(self):
         self.response.usage_metadata=None
@@ -230,6 +327,7 @@ class EvaluationIntegrationTests(unittest.TestCase):
         with patch.object(module.cartographer,'save_to_map',side_effect=OSError('PRIVATE_DISK')):
             result=self.graph.invoke(Command(resume='да'),self.config)
         self.assertEqual(result['pipeline_error'],'map_write_error')
+        self.assertFalse(result['map_saved'])
         self.assertEqual(self.called['interviewer'],0)
         self.assertFalse(self.events('tool_execution')[0]['execution_success'])
         self.assertNotIn('PRIVATE_DISK',self.log_file.read_text())

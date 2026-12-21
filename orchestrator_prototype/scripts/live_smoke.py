@@ -124,7 +124,7 @@ def main():
         base=llm.analyst_llm()
         client=base.with_structured_output(graph_module.Analysis,method='json_schema',include_raw=True)
         prompt=('Проанализируй только вымышленную рефлексию. Верни структурированный результат по схеме. '
-                'Формулируй осторожную гипотезу по одному эпизоду; цитата должна быть дословной. '
+                'Формулируй осторожную гипотезу по одному эпизоду. Все цитаты должны быть дословными. '
                 f'Категории: {knowledge.SECTIONS}. Этап: stage_02_practice_research. '
                 'missing_targets должен содержать идентификаторы целей, например professional_action, '
                 'professional_decision, client_result, repeated_pattern. Если основания достаточны '
@@ -139,7 +139,8 @@ def main():
         if parsed.stage_id not in knowledge.STAGES:raise ValueError('Неизвестный этап')
         if parsed.hypothesis:
             if parsed.hypothesis.section not in knowledge.SECTIONS:raise ValueError('Неизвестная категория')
-            if not parsed.hypothesis.quote or parsed.hypothesis.quote not in REFLECTION:
+            quotes = parsed.hypothesis.quotes
+            if not quotes or any(not quote.strip() or quote not in REFLECTION for quote in quotes):
                 raise ValueError('Цитата не найдена в исходной рефлексии')
         return {'analysis':parsed.model_dump()}
 
