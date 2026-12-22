@@ -166,6 +166,16 @@ def analyst_node(state: State):
         log(state['session_id'], 'component_error', role='analyst', error_type=type(error).__name__)
         return {'hypothesis': None, 'pipeline_error': 'analyst_response_error'}
 
+    try:
+        missing = knowledge.validate_missing_targets(result.missing_targets)
+    except ValueError:
+        log(state["session_id"], "missing_targets_validation",
+            accepted=False, validation_reason="unknown_missing_target")
+        return {"hypothesis": None, "missing": [],
+                "pipeline_error": "analyst_targets_error"}
+    log(state["session_id"], "missing_targets_validation",
+        accepted=True, validation_reason="accepted")
+
     h = result.hypothesis
     evidence = []
     if h:
@@ -194,7 +204,7 @@ def analyst_node(state: State):
     if valid:
         proposal = dict(h.model_dump(exclude={'quotes'}), **evidence[0], evidence=evidence)
     return {"hypothesis": proposal,
-            "missing": result.missing_targets,
+            "missing": missing,
             "stage_id": result.stage_id if result.stage_id in knowledge.STAGES
             else state["stage_id"]}
 

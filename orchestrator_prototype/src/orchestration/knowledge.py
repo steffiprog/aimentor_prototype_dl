@@ -5,13 +5,23 @@ from pathlib import Path
 KB_DIR = Path(__file__).resolve().parents[3] / "mentorship_knowledge_base" / "knowledge_base"
 
 
-LAYOUT = {"concepts": "1_concepts", "stages": "2_procedures",
+LAYOUT = {"targets": "1_concepts", "concepts": "1_concepts", "stages": "2_procedures",
           "evidence_criteria": "3_rules", "validation_rules": "3_rules",
           "questions": "4_questions_and_examples"}
 
 
 def _load(name: str):
     return json.loads((KB_DIR / LAYOUT[name] / f"{name}.json").read_text(encoding="utf-8"))
+
+
+TARGETS = {t["id"]: t for t in _load("targets")["targets"]}
+
+
+def validate_missing_targets(targets: list[str]) -> list[str]:
+    """Только точные ID реестра; неизвестные цели не заменяем общим вопросом."""
+    if any(target not in TARGETS for target in targets):
+        raise ValueError("unknown_missing_target")
+    return list(dict.fromkeys(targets))
 
 
 STAGES = {s["id"]: s for s in _load("stages")}
@@ -28,6 +38,7 @@ SECTIONS = next(c for c in CONCEPTS if c["id"] == "professional_identity")["comp
 def analyst_context() -> str:
     """Компактная выжимка для Аналитика (без служебных полей вроде source_pages)."""
     return json.dumps({
+        "targets": list(TARGETS.values()),
         "concepts": [{"id": c["id"], "definition": c["definition"]} for c in CONCEPTS],
         "evidence": [{k: e[k] for k in ("target", "required_evidence", "sufficient_when",
                                         "insufficient_when", "follow_up_targets")}
