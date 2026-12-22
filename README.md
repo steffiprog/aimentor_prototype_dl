@@ -8,6 +8,10 @@
 - `orchestrator_prototype/` — LangGraph с Аналитиком, Интервьюером, проверкой подтверждения и 17 интеграционными тестами.
 - `mentorship_knowledge_base/` — общая база знаний команды; оркестратор использует эти JSON напрямую.
 
+## Архитектура 
+
+<img width="1667" height="944" alt="Архитектура психологического ассистента" src="https://github.com/user-attachments/assets/59f4c917-087d-40e1-b73b-c6cb21e0e1c2" />
+
 ## Быстрый запуск
 
 ```bash
