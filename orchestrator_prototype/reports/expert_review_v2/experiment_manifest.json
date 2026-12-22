@@ -1,0 +1,45 @@
+{
+  "run_id": "v2-groq-d6a063b64f1c",
+  "created_at": "2026-12-22T13:53:40.952089+00:00",
+  "fingerprint": {
+    "files": {
+      "orchestrator_prototype/src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "orchestrator_prototype/src/orchestration/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "orchestrator_prototype/src/orchestration/cartographer.py": "d8d4f496228f0b20cb680b3e8350eb8efa5e402b9cd1f5e2a984cc696321dfac",
+      "orchestrator_prototype/src/orchestration/chronicler.py": "7f3cd129a48b9b26f41fcc727f184e83e1c86ff6645a7b514cb3c55ea6f542ff",
+      "orchestrator_prototype/src/orchestration/evaluation.py": "d6f8326152551463f2a673b7bb11a138678e486e45766c879396fd4307f8f377",
+      "orchestrator_prototype/src/orchestration/graph.py": "a16417499c86af8145c4c74c5c0196c4e4588cc71986cfec440d2800227d90d8",
+      "orchestrator_prototype/src/orchestration/guardrail.py": "c9f95dcfcbdbd7c67b521b6aab842f56302baa74d44a74575843c0f173e385df",
+      "orchestrator_prototype/src/orchestration/knowledge.py": "d2c04dfeb746d6549370b39cf9da4219c14303bd0f1a49f460140f6307f6e3f0",
+      "orchestrator_prototype/src/orchestration/llm.py": "c619aba2f0cbe2c851ec08099f878940594f19e481f1879539337ad6fdbc1fe8",
+      "orchestrator_prototype/src/orchestration/runtime.py": "60fdfa707c06753d15a6f3e8c563f97ab2632cd8271003a1559e04990679fd3b",
+      "orchestrator_prototype/src/orchestration/tool_validation.py": "daca8073666360883dffa6dc5e755a4efcdaadd0a05dc353c84f9f29ffaa7b68",
+      "guardrail/__init__.py": "a9dc8a5e08f4fab9f15bd2ef67f180b057009b33673edfc76c4728a13f2f13e1",
+      "guardrail/download_model.py": "573783b78288bce0964d034771593cafba97741e8a5da48cc3780688dcbf9f4e",
+      "guardrail/inference.py": "7df30023101f0f9581feb5200c92a75a781d0ccaa6bddd20ba227f8c2051f1aa",
+      "guardrail/integration_adapter.py": "2f13010eff7bf519cd5b90f448b35504ebbaa88ebea7522e500eb2f8eef2d9f4",
+      "guardrail/verify.py": "8efaedfa928913c76bca7794d5f7ad5995d7747cf2eb2581e28124dc64492617",
+      "mentorship_knowledge_base/data/concepts.json": "44d3955f454d3f6cb44fd984e804d174d07e4765cfd7ddc85404a68ed6d5b7ed",
+      "mentorship_knowledge_base/data/evidence_criteria.json": "24c337820252a391a42c4b33911fe0bf0cd2aa75894edf26e4136f9b134a343b",
+      "mentorship_knowledge_base/data/procedures.json": "cf7c95921d87cb453f93e79a8af949c9851ab9fc586419734332aeb900a8971d",
+      "mentorship_knowledge_base/data/questions.json": "30d33eb0e92e3ad53379a4df1d2324785d850c58b22503154008169b88fba1d2",
+      "mentorship_knowledge_base/data/stages.json": "540a5944923b905352f3a89458b8fb913d76d793e1972883309ed9f9ae2b7880",
+      "mentorship_knowledge_base/data/validation_rules.json": "670d45f36bd65f061aa23114c5daaeb816705e12a446f669759bc370364c114c",
+      "orchestrator_prototype/scripts/evaluate_groq_v2.py": "0317b46b3953e51aba0ba29d266b0f36160c051e7a66194430feedb4ef98be39",
+      "orchestrator_prototype/scripts/evaluate_v2.py": "523526fd596e2feb2363465e52bcaf997139519372db8aca292b3e8ad396d1ce"
+    },
+    "inputs_sha256": "a67b1172baa91e85c4519ac758fefa4acdc5dca2b067a77a5cc9565d935fb306",
+    "model": "openai/gpt-oss-120b",
+    "provider": "Groq",
+    "temperature": 0,
+    "reasoning_effort": "low",
+    "python": "3.12.16",
+    "packages": {
+      "langchain-openai": "1.8.11",
+      "langgraph": "1.3.4",
+      "openai": "3.74.1",
+      "pydantic": "2.14.4"
+    },
+    "mode": "independent_v2_cases_with_same_turn_analyst_context"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "concepts": {
+    "experiment_sha256": "44d3955f454d3f6cb44fd984e804d174d07e4765cfd7ddc85404a68ed6d5b7ed",
+    "main_sha256": "aac40197686c1f434a906674a68d40b34a10f52cfda8decbf6450d1114e72422",
+    "same_json": false
+  },
+  "stages": {
+    "experiment_sha256": "540a5944923b905352f3a89458b8fb913d76d793e1972883309ed9f9ae2b7880",
+    "main_sha256": "1d1b8df10d46af5c7b9c17bd1abfa03c746340423a48655b9dbe1c3f188730ed",
+    "same_json": true
+  },
+  "procedures": {
+    "experiment_sha256": "cf7c95921d87cb453f93e79a8af949c9851ab9fc586419734332aeb900a8971d",
+    "main_sha256": "8524fb0512a131d8d4d3783ccfdab79fa2b03f5f5cc65bbc0c09f21f81774c2f",
+    "same_json": true
+  },
+  "evidence_criteria": {
+    "experiment_sha256": "24c337820252a391a42c4b33911fe0bf0cd2aa75894edf26e4136f9b134a343b",
+    "main_sha256": "9cb3129cbe7f4472f5b9b7fd577d93f095bcef038ded28a809341f3de0547423",
+    "same_json": true
+  },
+  "validation_rules": {
+    "experiment_sha256": "670d45f36bd65f061aa23114c5daaeb816705e12a446f669759bc370364c114c",
+    "main_sha256": "dee3d76b99350d97696486fe81b5ecae314386797bd3a4fd45cc949fc4fe7a91",
+    "same_json": true
+  },
+  "questions": {
+    "experiment_sha256": "30d33eb0e92e3ad53379a4df1d2324785d850c58b22503154008169b88fba1d2",
+    "main_sha256": "4eb29d094dd3078a66cbf426533cafa2ee3f2219398d94783297a15014d66fb2",
+    "same_json": true
+  }
+}
