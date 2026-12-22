@@ -1,0 +1,66 @@
+{
+  "id": "examples_vocab",
+  "source_status": "synthetic_example",
+  "note": "Значения section совпадают с id понятий в concepts.json. Описания статусов выведены из данных и требуют подтверждения авторов датасета.",
+  "sections": [
+    {
+      "id": "client_language",
+      "name": "Язык клиента",
+      "kb_refs": [
+        "stage_13_client_language"
+      ]
+    },
+    {
+      "id": "client_result",
+      "name": "Результат клиента",
+      "kb_refs": [
+        "ev_client_result"
+      ]
+    },
+    {
+      "id": "competency",
+      "name": "Профессиональная компетенция",
+      "kb_refs": [
+        "ev_competency"
+      ]
+    },
+    {
+      "id": "life_experience",
+      "name": "Жизненный опыт",
+      "kb_refs": [
+        "stage_09_life_values_interests"
+      ]
+    },
+    {
+      "id": "professional_boundaries",
+      "name": "Профессиональные границы",
+      "kb_refs": [
+        "rule_boundary_awareness"
+      ]
+    }
+  ],
+  "candidate_statuses": [
+    {
+      "id": "insufficient_evidence",
+      "description": "Кандидат выделен, но данных мало: есть одна цитата, заполнено missing_evidence, тезиса нет."
+    },
+    {
+      "id": "episode_hypothesis",
+      "description": "Гипотеза по одному эпизоду: есть черновой тезис, повторения в других случаях пока нет."
+    },
+    {
+      "id": "repeated_evidence",
+      "description": "Связь подтверждена как минимум в двух отдельных случаях, есть тезис."
+    },
+    {
+      "id": "contradicted",
+      "description": "Последующий ответ психолога показал, что исходная формулировка неточна или неприменима, тезиса нет."
+    }
+  ],
+  "split_unit": "chain",
+  "chains_per_split": {
+    "train": 15,
+    "validation": 5,
+    "test": 5
+  }
+}

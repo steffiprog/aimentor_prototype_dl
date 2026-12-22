@@ -5,13 +5,13 @@
     "definition": "Связная система профессиональных координат, описывающая, кто специалист, как он работает, за счёт чего помогает, какие изменения происходят у клиентов, кому особенно подходит его способ работы и какие границы имеет его практика.",
     "components": [
       "professional_practice",
-      "competencies",
-      "client_results",
+      "competency",
+      "client_result",
       "professional_mechanism",
-      "qualities",
+      "professional_quality",
       "gift",
       "life_experience",
-      "values",
+      "professional_values",
       "sustained_interests",
       "specialization",
       "professional_boundaries"
@@ -177,6 +177,85 @@
     "name": "Психологический портрет своего клиента",
     "definition": "Повторяющийся рисунок жизненной ситуации клиента, его способа справляться, внутреннего конфликта, нагрузки, отношения к себе и потребности.",
     "source_status": "methodological_reconstruction",
+    "source_pages": [
+      30
+    ]
+  },
+  {
+    "id": "professional_practice",
+    "name": "Профессиональная практика",
+    "definition": "Конкретные клиентские случаи, наблюдаемые действия и микрорешения специалиста; материал, из которого выводятся остальные компоненты идентичности.",
+    "source_status": "derived_from_kb",
+    "derived_from": [
+      "stage_01_start_diagnostic",
+      "stage_02_practice_research",
+      "rule_practice_before_label"
+    ],
+    "needs_author_review": true,
+    "source_pages": [
+      26,
+      27,
+      28
+    ]
+  },
+  {
+    "id": "life_experience",
+    "name": "Жизненный опыт",
+    "definition": "Часть биографии специалиста, которая помогает понять его профессиональную чувствительность и выбор; исследуется через ревизию значимого жизненного опыта.",
+    "source_status": "derived_from_kb",
+    "derived_from": [
+      "stage_09_life_values_interests",
+      "proc_life_experience_review"
+    ],
+    "needs_author_review": true,
+    "source_pages": [
+      7,
+      8,
+      29
+    ]
+  },
+  {
+    "id": "sustained_interests",
+    "name": "Устойчивые интересы",
+    "definition": "Темы, к которым специалист возвращается независимо от работы и которые сохраняют интерес со временем; одно из оснований для вывода о специализации.",
+    "source_status": "derived_from_kb",
+    "derived_from": [
+      "stage_09_life_values_interests",
+      "stage_11_specialization_boundaries",
+      "ev_specialization"
+    ],
+    "needs_author_review": true,
+    "source_pages": [
+      29,
+      30,
+      32
+    ]
+  },
+  {
+    "id": "professional_boundaries",
+    "name": "Профессиональные границы",
+    "definition": "Область, в которой специалист не работает: задачи, с которыми он не хочет или не готов работать; фиксируются отдельно при формировании специализации.",
+    "source_status": "derived_from_kb",
+    "derived_from": [
+      "stage_11_specialization_boundaries",
+      "rule_boundary_awareness",
+      "q_specialization_boundary"
+    ],
+    "needs_author_review": true,
+    "source_pages": [
+      29,
+      30
+    ]
+  },
+  {
+    "id": "client_language",
+    "name": "Язык клиента",
+    "definition": "Реальные слова клиента о своей ситуации, переживаниях и результате работы; выделяются из первичных обращений, сессий, переписок и интервью и позволяют перевести профессиональное понимание в клиентский язык.",
+    "source_status": "derived_from_kb",
+    "derived_from": [
+      "stage_13_client_language"
+    ],
+    "needs_author_review": true,
     "source_pages": [
       30
     ]

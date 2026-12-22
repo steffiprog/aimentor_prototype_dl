@@ -1,0 +1,12 @@
+# исходные таблицы с примерами
+data/raw/
+
+# окружение и секреты
+.venv/
+.env
+
+# служебные файлы
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store

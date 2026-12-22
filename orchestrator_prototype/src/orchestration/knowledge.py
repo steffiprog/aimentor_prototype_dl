@@ -2,11 +2,16 @@
 import json
 from pathlib import Path
 
-KB_DIR = Path(__file__).resolve().parents[3] / "mentorship_knowledge_base" / "data"
+KB_DIR = Path(__file__).resolve().parents[3] / "mentorship_knowledge_base" / "knowledge_base"
+
+
+LAYOUT = {"concepts": "1_concepts", "stages": "2_procedures",
+          "evidence_criteria": "3_rules", "validation_rules": "3_rules",
+          "questions": "4_questions_and_examples"}
 
 
 def _load(name: str):
-    return json.loads((KB_DIR / f"{name}.json").read_text(encoding="utf-8"))
+    return json.loads((KB_DIR / LAYOUT[name] / f"{name}.json").read_text(encoding="utf-8"))
 
 
 STAGES = {s["id"]: s for s in _load("stages")}
