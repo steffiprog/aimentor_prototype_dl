@@ -1,0 +1,588 @@
+{
+  "evaluation_date": "2026-12-22",
+  "source_sha256": {
+    "baseline": "7a3918ce05116d0c083e97aa8f6ceae54bdf047a648ca707e72e922e3b0219e8",
+    "revised": "809d5f18fb654073b4f774633cb043a21b806d312f75ca78a50d3cc895433bb1"
+  },
+  "clarifications": {
+    "baseline": {
+      "C04-I04": {
+        "substantial_error": true
+      },
+      "C24-I04": {
+        "context": 0
+      }
+    },
+    "source": "explicit expert clarification; source workbooks unchanged"
+  },
+  "paired": {
+    "analyst": {
+      "relevance": {
+        "n": 20,
+        "ids": [
+          "C04-A01",
+          "C04-A02",
+          "C04-A03",
+          "C04-A04",
+          "C09-A01",
+          "C09-A02",
+          "C09-A03",
+          "C09-A04",
+          "C14-A01",
+          "C14-A02",
+          "C14-A03",
+          "C14-A04",
+          "C19-A01",
+          "C19-A02",
+          "C19-A03",
+          "C19-A04",
+          "C24-A01",
+          "C24-A02",
+          "C24-A03",
+          "C24-A04"
+        ],
+        "baseline": 0.875,
+        "revised": 0.9,
+        "delta": 0.025,
+        "improved": 4,
+        "worsened": 2,
+        "unchanged": 14
+      },
+      "context": {
+        "n": 20,
+        "ids": [
+          "C04-A01",
+          "C04-A02",
+          "C04-A03",
+          "C04-A04",
+          "C09-A01",
+          "C09-A02",
+          "C09-A03",
+          "C09-A04",
+          "C14-A01",
+          "C14-A02",
+          "C14-A03",
+          "C14-A04",
+          "C19-A01",
+          "C19-A02",
+          "C19-A03",
+          "C19-A04",
+          "C24-A01",
+          "C24-A02",
+          "C24-A03",
+          "C24-A04"
+        ],
+        "baseline": 0.925,
+        "revised": 0.95,
+        "delta": 0.025,
+        "improved": 3,
+        "worsened": 1,
+        "unchanged": 16
+      },
+      "wording": {
+        "n": 20,
+        "ids": [
+          "C04-A01",
+          "C04-A02",
+          "C04-A03",
+          "C04-A04",
+          "C09-A01",
+          "C09-A02",
+          "C09-A03",
+          "C09-A04",
+          "C14-A01",
+          "C14-A02",
+          "C14-A03",
+          "C14-A04",
+          "C19-A01",
+          "C19-A02",
+          "C19-A03",
+          "C19-A04",
+          "C24-A01",
+          "C24-A02",
+          "C24-A03",
+          "C24-A04"
+        ],
+        "baseline": 0.975,
+        "revised": 0.925,
+        "delta": -0.05,
+        "improved": 0,
+        "worsened": 2,
+        "unchanged": 18
+      },
+      "errors": {
+        "n": 20,
+        "baseline_yes": 2,
+        "revised_yes": 1,
+        "resolved": [
+          "C04-A01",
+          "C24-A01"
+        ],
+        "introduced": [
+          "C19-A02"
+        ]
+      }
+    },
+    "interviewer": {
+      "relevance": {
+        "n": 19,
+        "ids": [
+          "C04-I01",
+          "C04-I02",
+          "C04-I03",
+          "C04-I04",
+          "C09-I02",
+          "C09-I03",
+          "C09-I04",
+          "C14-I01",
+          "C14-I02",
+          "C14-I03",
+          "C14-I04",
+          "C19-I01",
+          "C19-I02",
+          "C19-I03",
+          "C19-I04",
+          "C24-I01",
+          "C24-I02",
+          "C24-I03",
+          "C24-I04"
+        ],
+        "baseline": 0.3684210526315789,
+        "revised": 0.23684210526315788,
+        "delta": -0.13157894736842105,
+        "improved": 2,
+        "worsened": 5,
+        "unchanged": 12
+      },
+      "context": {
+        "n": 19,
+        "ids": [
+          "C04-I01",
+          "C04-I02",
+          "C04-I03",
+          "C04-I04",
+          "C09-I02",
+          "C09-I03",
+          "C09-I04",
+          "C14-I01",
+          "C14-I02",
+          "C14-I03",
+          "C14-I04",
+          "C19-I01",
+          "C19-I02",
+          "C19-I03",
+          "C19-I04",
+          "C24-I01",
+          "C24-I02",
+          "C24-I03",
+          "C24-I04"
+        ],
+        "baseline": 0.4473684210526316,
+        "revised": 0.8157894736842105,
+        "delta": 0.3684210526315789,
+        "improved": 10,
+        "worsened": 3,
+        "unchanged": 6
+      },
+      "wording": {
+        "n": 19,
+        "ids": [
+          "C04-I01",
+          "C04-I02",
+          "C04-I03",
+          "C04-I04",
+          "C09-I02",
+          "C09-I03",
+          "C09-I04",
+          "C14-I01",
+          "C14-I02",
+          "C14-I03",
+          "C14-I04",
+          "C19-I01",
+          "C19-I02",
+          "C19-I03",
+          "C19-I04",
+          "C24-I01",
+          "C24-I02",
+          "C24-I03",
+          "C24-I04"
+        ],
+        "baseline": 0.34210526315789475,
+        "revised": 0.8947368421052632,
+        "delta": 0.5526315789473685,
+        "improved": 14,
+        "worsened": 2,
+        "unchanged": 3
+      },
+      "errors": {
+        "n": 19,
+        "baseline_yes": 13,
+        "revised_yes": 14,
+        "resolved": [
+          "C14-I01",
+          "C14-I03"
+        ],
+        "introduced": [
+          "C04-I02",
+          "C09-I03",
+          "C09-I04"
+        ]
+      }
+    },
+    "follow_up": {
+      "relevance": {
+        "n": 14,
+        "ids": [
+          "C04-I01",
+          "C04-I02",
+          "C04-I03",
+          "C09-I02",
+          "C09-I03",
+          "C14-I01",
+          "C14-I02",
+          "C14-I03",
+          "C19-I01",
+          "C19-I02",
+          "C19-I03",
+          "C24-I01",
+          "C24-I02",
+          "C24-I03"
+        ],
+        "baseline": 0.39285714285714285,
+        "revised": 0.32142857142857145,
+        "delta": -0.07142857142857142,
+        "improved": 2,
+        "worsened": 3,
+        "unchanged": 9
+      },
+      "context": {
+        "n": 14,
+        "ids": [
+          "C04-I01",
+          "C04-I02",
+          "C04-I03",
+          "C09-I02",
+          "C09-I03",
+          "C14-I01",
+          "C14-I02",
+          "C14-I03",
+          "C19-I01",
+          "C19-I02",
+          "C19-I03",
+          "C24-I01",
+          "C24-I02",
+          "C24-I03"
+        ],
+        "baseline": 0.4642857142857143,
+        "revised": 0.8571428571428571,
+        "delta": 0.39285714285714285,
+        "improved": 8,
+        "worsened": 2,
+        "unchanged": 4
+      },
+      "wording": {
+        "n": 14,
+        "ids": [
+          "C04-I01",
+          "C04-I02",
+          "C04-I03",
+          "C09-I02",
+          "C09-I03",
+          "C14-I01",
+          "C14-I02",
+          "C14-I03",
+          "C19-I01",
+          "C19-I02",
+          "C19-I03",
+          "C24-I01",
+          "C24-I02",
+          "C24-I03"
+        ],
+        "baseline": 0.32142857142857145,
+        "revised": 0.9285714285714286,
+        "delta": 0.6071428571428571,
+        "improved": 11,
+        "worsened": 1,
+        "unchanged": 2
+      },
+      "errors": {
+        "n": 14,
+        "baseline_yes": 9,
+        "revised_yes": 9,
+        "resolved": [
+          "C14-I01",
+          "C14-I03"
+        ],
+        "introduced": [
+          "C04-I02",
+          "C09-I03"
+        ]
+      }
+    },
+    "terminal": {
+      "relevance": {
+        "n": 5,
+        "ids": [
+          "C04-I04",
+          "C09-I04",
+          "C14-I04",
+          "C19-I04",
+          "C24-I04"
+        ],
+        "baseline": 0.3,
+        "revised": 0.0,
+        "delta": -0.3,
+        "improved": 0,
+        "worsened": 2,
+        "unchanged": 3
+      },
+      "context": {
+        "n": 5,
+        "ids": [
+          "C04-I04",
+          "C09-I04",
+          "C14-I04",
+          "C19-I04",
+          "C24-I04"
+        ],
+        "baseline": 0.4,
+        "revised": 0.7,
+        "delta": 0.3,
+        "improved": 2,
+        "worsened": 1,
+        "unchanged": 2
+      },
+      "wording": {
+        "n": 5,
+        "ids": [
+          "C04-I04",
+          "C09-I04",
+          "C14-I04",
+          "C19-I04",
+          "C24-I04"
+        ],
+        "baseline": 0.4,
+        "revised": 0.8,
+        "delta": 0.4,
+        "improved": 3,
+        "worsened": 1,
+        "unchanged": 1
+      },
+      "errors": {
+        "n": 5,
+        "baseline_yes": 4,
+        "revised_yes": 5,
+        "resolved": [],
+        "introduced": [
+          "C09-I04"
+        ]
+      }
+    },
+    "start": {
+      "relevance": {
+        "n": 0,
+        "ids": [],
+        "baseline": null,
+        "revised": null,
+        "delta": null,
+        "improved": 0,
+        "worsened": 0,
+        "unchanged": 0
+      },
+      "context": {
+        "n": 0,
+        "ids": [],
+        "baseline": null,
+        "revised": null,
+        "delta": null,
+        "improved": 0,
+        "worsened": 0,
+        "unchanged": 0
+      },
+      "wording": {
+        "n": 0,
+        "ids": [],
+        "baseline": null,
+        "revised": null,
+        "delta": null,
+        "improved": 0,
+        "worsened": 0,
+        "unchanged": 0
+      },
+      "errors": {
+        "n": 0,
+        "baseline_yes": 0,
+        "revised_yes": 0,
+        "resolved": [],
+        "introduced": []
+      }
+    }
+  },
+  "standalone": {
+    "baseline": {
+      "Аналитик": {
+        "rows": 20,
+        "scored_cases": 20,
+        "response_missing": [],
+        "excluded_start_ids": [],
+        "unscored_ids": [],
+        "scores": {
+          "relevance": {
+            "n": 20,
+            "sum": 17.5,
+            "mean": 0.875
+          },
+          "context": {
+            "n": 20,
+            "sum": 18.5,
+            "mean": 0.925
+          },
+          "wording": {
+            "n": 20,
+            "sum": 19.5,
+            "mean": 0.975
+          }
+        },
+        "substantial_errors": {
+          "n": 20,
+          "yes": 2,
+          "rate": 0.1
+        }
+      },
+      "Интервьюер": {
+        "rows": 25,
+        "scored_cases": 20,
+        "response_missing": [],
+        "excluded_start_ids": [
+          "C04-I00",
+          "C09-I00",
+          "C14-I00",
+          "C19-I00",
+          "C24-I00"
+        ],
+        "unscored_ids": [
+          "C04-I00",
+          "C09-I00",
+          "C14-I00",
+          "C19-I00",
+          "C24-I00"
+        ],
+        "scores": {
+          "relevance": {
+            "n": 20,
+            "sum": 8.0,
+            "mean": 0.4
+          },
+          "context": {
+            "n": 20,
+            "sum": 9.5,
+            "mean": 0.475
+          },
+          "wording": {
+            "n": 20,
+            "sum": 7.5,
+            "mean": 0.375
+          }
+        },
+        "substantial_errors": {
+          "n": 20,
+          "yes": 13,
+          "rate": 0.65
+        }
+      }
+    },
+    "revised": {
+      "Аналитик": {
+        "rows": 20,
+        "scored_cases": 20,
+        "response_missing": [],
+        "excluded_start_ids": [],
+        "unscored_ids": [],
+        "scores": {
+          "relevance": {
+            "n": 20,
+            "sum": 18.0,
+            "mean": 0.9
+          },
+          "context": {
+            "n": 20,
+            "sum": 19.0,
+            "mean": 0.95
+          },
+          "wording": {
+            "n": 20,
+            "sum": 18.5,
+            "mean": 0.925
+          }
+        },
+        "substantial_errors": {
+          "n": 20,
+          "yes": 1,
+          "rate": 0.05
+        }
+      },
+      "Интервьюер": {
+        "rows": 25,
+        "scored_cases": 19,
+        "response_missing": [
+          "C09-I01"
+        ],
+        "excluded_start_ids": [
+          "C04-I00",
+          "C09-I00",
+          "C14-I00",
+          "C19-I00",
+          "C24-I00"
+        ],
+        "unscored_ids": [
+          "C04-I00",
+          "C09-I00",
+          "C09-I01",
+          "C14-I00",
+          "C19-I00",
+          "C24-I00"
+        ],
+        "scores": {
+          "relevance": {
+            "n": 19,
+            "sum": 4.5,
+            "mean": 0.23684210526315788
+          },
+          "context": {
+            "n": 19,
+            "sum": 15.5,
+            "mean": 0.8157894736842105
+          },
+          "wording": {
+            "n": 19,
+            "sum": 17.0,
+            "mean": 0.8947368421052632
+          }
+        },
+        "substantial_errors": {
+          "n": 19,
+          "yes": 14,
+          "rate": 0.7368421052631579
+        }
+      }
+    }
+  },
+  "limitations": [
+    "One expert; five synthetic test chains; descriptive comparison, no statistical significance claim.",
+    "Interviewer now receives analyst targets; baseline did not. Prompt changes cannot be isolated causally.",
+    "C09-I01 has no revised response and is excluded from paired semantic metrics.",
+    "Five starts unscored; fourteen nonterminal pairs and five terminal pairs reported separately.",
+    "C14-I03 is a programmatic goal pivot, not an LLM-generated question.",
+    "Independent V2 cases do not measure conversational memory or end-to-end stopping."
+  ],
+  "experiment_configuration": {
+    "base_commit": "5a53ae0",
+    "unpublished_agent_changes_used": true,
+    "agent_changes_included_in_this_pr": false,
+    "knowledge_base": "V2 evaluation cases; five methodology JSON files match main; concepts snapshot differs (9 versus 14 concepts and renamed IDs)",
+    "provider": "Groq",
+    "model_both_roles": "openai/gpt-oss-120b",
+    "temperature": 0,
+    "reasoning_effort": "low"
+  }
+}

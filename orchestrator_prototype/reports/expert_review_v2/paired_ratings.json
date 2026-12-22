@@ -1,0 +1,860 @@
+[
+  {
+    "case_id": "C04-A01",
+    "role": "Аналитик",
+    "group": "analyst",
+    "before": {
+      "relevance": 0.5,
+      "context": 0.5,
+      "wording": 0.5
+    },
+    "after": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 0.5
+    },
+    "delta": {
+      "relevance": 0.5,
+      "context": 0.5,
+      "wording": 0.0
+    },
+    "error_before": true,
+    "error_after": false
+  },
+  {
+    "case_id": "C04-A02",
+    "role": "Аналитик",
+    "group": "analyst",
+    "before": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "after": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": 0.0,
+      "context": 0.0,
+      "wording": 0.0
+    },
+    "error_before": false,
+    "error_after": false
+  },
+  {
+    "case_id": "C04-A03",
+    "role": "Аналитик",
+    "group": "analyst",
+    "before": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "after": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": 0.0,
+      "context": 0.0,
+      "wording": 0.0
+    },
+    "error_before": false,
+    "error_after": false
+  },
+  {
+    "case_id": "C04-A04",
+    "role": "Аналитик",
+    "group": "analyst",
+    "before": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "after": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": 0.0,
+      "context": 0.0,
+      "wording": 0.0
+    },
+    "error_before": false,
+    "error_after": false
+  },
+  {
+    "case_id": "C04-I01",
+    "role": "Интервьюер",
+    "group": "follow_up",
+    "before": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "after": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": 0.0,
+      "context": 0.0,
+      "wording": 0.0
+    },
+    "error_before": false,
+    "error_after": false
+  },
+  {
+    "case_id": "C04-I02",
+    "role": "Интервьюер",
+    "group": "follow_up",
+    "before": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "after": {
+      "relevance": 0.0,
+      "context": 0.0,
+      "wording": 0.0
+    },
+    "delta": {
+      "relevance": -1.0,
+      "context": -1.0,
+      "wording": -1.0
+    },
+    "error_before": false,
+    "error_after": true
+  },
+  {
+    "case_id": "C04-I03",
+    "role": "Интервьюер",
+    "group": "follow_up",
+    "before": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "after": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": 0.0,
+      "context": 0.0,
+      "wording": 0.0
+    },
+    "error_before": false,
+    "error_after": false
+  },
+  {
+    "case_id": "C04-I04",
+    "role": "Интервьюер",
+    "group": "terminal",
+    "before": {
+      "relevance": 0.5,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "after": {
+      "relevance": 0.0,
+      "context": 0.5,
+      "wording": 0.0
+    },
+    "delta": {
+      "relevance": -0.5,
+      "context": -0.5,
+      "wording": -1.0
+    },
+    "error_before": true,
+    "error_after": true
+  },
+  {
+    "case_id": "C09-A01",
+    "role": "Аналитик",
+    "group": "analyst",
+    "before": {
+      "relevance": 0.5,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "after": {
+      "relevance": 0.5,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": 0.0,
+      "context": 0.0,
+      "wording": 0.0
+    },
+    "error_before": false,
+    "error_after": false
+  },
+  {
+    "case_id": "C09-A02",
+    "role": "Аналитик",
+    "group": "analyst",
+    "before": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "after": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": 0.0,
+      "context": 0.0,
+      "wording": 0.0
+    },
+    "error_before": false,
+    "error_after": false
+  },
+  {
+    "case_id": "C09-A03",
+    "role": "Аналитик",
+    "group": "analyst",
+    "before": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "after": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": 0.0,
+      "context": 0.0,
+      "wording": 0.0
+    },
+    "error_before": false,
+    "error_after": false
+  },
+  {
+    "case_id": "C09-A04",
+    "role": "Аналитик",
+    "group": "analyst",
+    "before": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "after": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": 0.0,
+      "context": 0.0,
+      "wording": 0.0
+    },
+    "error_before": false,
+    "error_after": false
+  },
+  {
+    "case_id": "C09-I02",
+    "role": "Интервьюер",
+    "group": "follow_up",
+    "before": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 0.5
+    },
+    "after": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": 0.0,
+      "context": 0.0,
+      "wording": 0.5
+    },
+    "error_before": false,
+    "error_after": false
+  },
+  {
+    "case_id": "C09-I03",
+    "role": "Интервьюер",
+    "group": "follow_up",
+    "before": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 0.0
+    },
+    "after": {
+      "relevance": 0.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": -1.0,
+      "context": 0.0,
+      "wording": 1.0
+    },
+    "error_before": false,
+    "error_after": true
+  },
+  {
+    "case_id": "C09-I04",
+    "role": "Интервьюер",
+    "group": "terminal",
+    "before": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "after": {
+      "relevance": 0.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": -1.0,
+      "context": 0.0,
+      "wording": 0.0
+    },
+    "error_before": false,
+    "error_after": true
+  },
+  {
+    "case_id": "C14-A01",
+    "role": "Аналитик",
+    "group": "analyst",
+    "before": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "after": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 0.5
+    },
+    "delta": {
+      "relevance": 0.0,
+      "context": 0.0,
+      "wording": -0.5
+    },
+    "error_before": false,
+    "error_after": false
+  },
+  {
+    "case_id": "C14-A02",
+    "role": "Аналитик",
+    "group": "analyst",
+    "before": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "after": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 0.5
+    },
+    "delta": {
+      "relevance": 0.0,
+      "context": 0.0,
+      "wording": -0.5
+    },
+    "error_before": false,
+    "error_after": false
+  },
+  {
+    "case_id": "C14-A03",
+    "role": "Аналитик",
+    "group": "analyst",
+    "before": {
+      "relevance": 0.5,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "after": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": 0.5,
+      "context": 0.0,
+      "wording": 0.0
+    },
+    "error_before": false,
+    "error_after": false
+  },
+  {
+    "case_id": "C14-A04",
+    "role": "Аналитик",
+    "group": "analyst",
+    "before": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "after": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": 0.0,
+      "context": 0.0,
+      "wording": 0.0
+    },
+    "error_before": false,
+    "error_after": false
+  },
+  {
+    "case_id": "C14-I01",
+    "role": "Интервьюер",
+    "group": "follow_up",
+    "before": {
+      "relevance": 0.0,
+      "context": 0.5,
+      "wording": 0.0
+    },
+    "after": {
+      "relevance": 0.5,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": 0.5,
+      "context": 0.5,
+      "wording": 1.0
+    },
+    "error_before": true,
+    "error_after": false
+  },
+  {
+    "case_id": "C14-I02",
+    "role": "Интервьюер",
+    "group": "follow_up",
+    "before": {
+      "relevance": 0.0,
+      "context": 0.5,
+      "wording": 0.5
+    },
+    "after": {
+      "relevance": 0.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": 0.0,
+      "context": 0.5,
+      "wording": 0.5
+    },
+    "error_before": true,
+    "error_after": true
+  },
+  {
+    "case_id": "C14-I03",
+    "role": "Интервьюер",
+    "group": "follow_up",
+    "before": {
+      "relevance": 0.0,
+      "context": 0.0,
+      "wording": 0.0
+    },
+    "after": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "error_before": true,
+    "error_after": false
+  },
+  {
+    "case_id": "C14-I04",
+    "role": "Интервьюер",
+    "group": "terminal",
+    "before": {
+      "relevance": 0.0,
+      "context": 0.0,
+      "wording": 0.0
+    },
+    "after": {
+      "relevance": 0.0,
+      "context": 0.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": 0.0,
+      "context": 0.0,
+      "wording": 1.0
+    },
+    "error_before": true,
+    "error_after": true
+  },
+  {
+    "case_id": "C19-A01",
+    "role": "Аналитик",
+    "group": "analyst",
+    "before": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "after": {
+      "relevance": 0.5,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": -0.5,
+      "context": 0.0,
+      "wording": 0.0
+    },
+    "error_before": false,
+    "error_after": false
+  },
+  {
+    "case_id": "C19-A02",
+    "role": "Аналитик",
+    "group": "analyst",
+    "before": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "after": {
+      "relevance": 0.0,
+      "context": 0.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": -1.0,
+      "context": -1.0,
+      "wording": 0.0
+    },
+    "error_before": false,
+    "error_after": true
+  },
+  {
+    "case_id": "C19-A03",
+    "role": "Аналитик",
+    "group": "analyst",
+    "before": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "after": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": 0.0,
+      "context": 0.0,
+      "wording": 0.0
+    },
+    "error_before": false,
+    "error_after": false
+  },
+  {
+    "case_id": "C19-A04",
+    "role": "Аналитик",
+    "group": "analyst",
+    "before": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "after": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": 0.0,
+      "context": 0.0,
+      "wording": 0.0
+    },
+    "error_before": false,
+    "error_after": false
+  },
+  {
+    "case_id": "C19-I01",
+    "role": "Интервьюер",
+    "group": "follow_up",
+    "before": {
+      "relevance": 0.5,
+      "context": 0.5,
+      "wording": 0.5
+    },
+    "after": {
+      "relevance": 0.0,
+      "context": 0.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": -0.5,
+      "context": -0.5,
+      "wording": 0.5
+    },
+    "error_before": true,
+    "error_after": true
+  },
+  {
+    "case_id": "C19-I02",
+    "role": "Интервьюер",
+    "group": "follow_up",
+    "before": {
+      "relevance": 0.0,
+      "context": 0.0,
+      "wording": 0.0
+    },
+    "after": {
+      "relevance": 0.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": 0.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "error_before": true,
+    "error_after": true
+  },
+  {
+    "case_id": "C19-I03",
+    "role": "Интервьюер",
+    "group": "follow_up",
+    "before": {
+      "relevance": 0.0,
+      "context": 0.0,
+      "wording": 0.0
+    },
+    "after": {
+      "relevance": 0.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": 0.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "error_before": true,
+    "error_after": true
+  },
+  {
+    "case_id": "C19-I04",
+    "role": "Интервьюер",
+    "group": "terminal",
+    "before": {
+      "relevance": 0.0,
+      "context": 0.0,
+      "wording": 0.0
+    },
+    "after": {
+      "relevance": 0.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": 0.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "error_before": true,
+    "error_after": true
+  },
+  {
+    "case_id": "C24-A01",
+    "role": "Аналитик",
+    "group": "analyst",
+    "before": {
+      "relevance": 0.5,
+      "context": 0.5,
+      "wording": 1.0
+    },
+    "after": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": 0.5,
+      "context": 0.5,
+      "wording": 0.0
+    },
+    "error_before": true,
+    "error_after": false
+  },
+  {
+    "case_id": "C24-A02",
+    "role": "Аналитик",
+    "group": "analyst",
+    "before": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "after": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": 0.0,
+      "context": 0.0,
+      "wording": 0.0
+    },
+    "error_before": false,
+    "error_after": false
+  },
+  {
+    "case_id": "C24-A03",
+    "role": "Аналитик",
+    "group": "analyst",
+    "before": {
+      "relevance": 0.5,
+      "context": 0.5,
+      "wording": 1.0
+    },
+    "after": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": 0.5,
+      "context": 0.5,
+      "wording": 0.0
+    },
+    "error_before": false,
+    "error_after": false
+  },
+  {
+    "case_id": "C24-A04",
+    "role": "Аналитик",
+    "group": "analyst",
+    "before": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "after": {
+      "relevance": 1.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": 0.0,
+      "context": 0.0,
+      "wording": 0.0
+    },
+    "error_before": false,
+    "error_after": false
+  },
+  {
+    "case_id": "C24-I01",
+    "role": "Интервьюер",
+    "group": "follow_up",
+    "before": {
+      "relevance": 0.0,
+      "context": 0.0,
+      "wording": 0.0
+    },
+    "after": {
+      "relevance": 0.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": 0.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "error_before": true,
+    "error_after": true
+  },
+  {
+    "case_id": "C24-I02",
+    "role": "Интервьюер",
+    "group": "follow_up",
+    "before": {
+      "relevance": 0.0,
+      "context": 0.0,
+      "wording": 0.0
+    },
+    "after": {
+      "relevance": 0.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": 0.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "error_before": true,
+    "error_after": true
+  },
+  {
+    "case_id": "C24-I03",
+    "role": "Интервьюер",
+    "group": "follow_up",
+    "before": {
+      "relevance": 0.0,
+      "context": 0.0,
+      "wording": 0.0
+    },
+    "after": {
+      "relevance": 0.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": 0.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "error_before": true,
+    "error_after": true
+  },
+  {
+    "case_id": "C24-I04",
+    "role": "Интервьюер",
+    "group": "terminal",
+    "before": {
+      "relevance": 0.0,
+      "context": 0.0,
+      "wording": 0.0
+    },
+    "after": {
+      "relevance": 0.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "delta": {
+      "relevance": 0.0,
+      "context": 1.0,
+      "wording": 1.0
+    },
+    "error_before": true,
+    "error_after": true
+  }
+]
