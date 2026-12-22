@@ -1,0 +1,144 @@
+{
+  "id": "targets_registry",
+  "note": "Реестр целей вопросов и критериев достаточности. Привязка к понятиям выведена из текстов базы и требует проверки авторов.",
+  "source_status": "derived_from_kb",
+  "needs_author_review": true,
+  "targets": [
+    {
+      "id": "case_context",
+      "name": "Контекст случая",
+      "kind": "aspect",
+      "concept_id": "professional_practice"
+    },
+    {
+      "id": "client_initial_state",
+      "name": "Исходное состояние клиента",
+      "kind": "aspect",
+      "concept_id": "client_result",
+      "structure_part": "before"
+    },
+    {
+      "id": "professional_action",
+      "name": "Профессиональное действие",
+      "kind": "aspect",
+      "concept_id": "competency"
+    },
+    {
+      "id": "invisible_professional_action",
+      "name": "Невидимое профессиональное действие",
+      "kind": "aspect",
+      "concept_id": "competency"
+    },
+    {
+      "id": "professional_decision",
+      "name": "Профессиональное решение",
+      "kind": "aspect",
+      "concept_id": "competency"
+    },
+    {
+      "id": "strategic_competency",
+      "name": "Стратегическая компетенция",
+      "kind": "aspect",
+      "concept_id": "competency",
+      "subtype_id": "strategic_competency"
+    },
+    {
+      "id": "client_process",
+      "name": "Процесс клиента",
+      "kind": "aspect",
+      "concept_id": "client_result",
+      "structure_part": "process"
+    },
+    {
+      "id": "client_result",
+      "name": "Результат клиента",
+      "kind": "concept",
+      "concept_id": "client_result"
+    },
+    {
+      "id": "persistence",
+      "name": "Устойчивость изменения",
+      "kind": "aspect",
+      "concept_id": "client_result",
+      "structure_part": "persistence"
+    },
+    {
+      "id": "repeated_pattern",
+      "name": "Повторяющийся паттерн",
+      "kind": "aspect",
+      "concept_id": null
+    },
+    {
+      "id": "competency",
+      "name": "Профессиональная компетенция",
+      "kind": "concept",
+      "concept_id": "competency"
+    },
+    {
+      "id": "competency_evidence",
+      "name": "Подтверждения компетенции",
+      "kind": "aspect",
+      "concept_id": "competency"
+    },
+    {
+      "id": "professional_quality",
+      "name": "Профессионально значимое качество",
+      "kind": "concept",
+      "concept_id": "professional_quality"
+    },
+    {
+      "id": "quality_effect",
+      "name": "Эффект качества на клиента",
+      "kind": "aspect",
+      "concept_id": "professional_quality"
+    },
+    {
+      "id": "gift",
+      "name": "Дар",
+      "kind": "concept",
+      "concept_id": "gift"
+    },
+    {
+      "id": "gift_hypothesis",
+      "name": "Гипотеза о даре",
+      "kind": "aspect",
+      "concept_id": "gift"
+    },
+    {
+      "id": "client_experience",
+      "name": "Опыт клиента рядом со специалистом",
+      "kind": "aspect",
+      "concept_id": "gift"
+    },
+    {
+      "id": "case_evidence",
+      "name": "Свидетельства из случаев",
+      "kind": "aspect",
+      "concept_id": null
+    },
+    {
+      "id": "professional_values",
+      "name": "Профессиональные ценности",
+      "kind": "concept",
+      "concept_id": "professional_values"
+    },
+    {
+      "id": "sustained_interest",
+      "name": "Устойчивый интерес",
+      "kind": "concept",
+      "concept_id": "sustained_interests"
+    },
+    {
+      "id": "professional_boundaries",
+      "name": "Профессиональные границы",
+      "kind": "concept",
+      "concept_id": "professional_boundaries"
+    },
+    {
+      "id": "specialization",
+      "name": "Специализация",
+      "kind": "concept",
+      "concept_id": "specialization"
+    }
+  ]
+}

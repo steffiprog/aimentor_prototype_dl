@@ -37,12 +37,12 @@ Python 3.12 использовался при проверке. Для `guardrai
 ## Knowledge base: mentorship track / professional identity
 
 ## Состав
-- `data/concepts.json` — понятия и определения.
-- `data/stages.json` — 15 шагов реконструированного протокола.
-- `data/questions.json` — стартовый банк вопросов для интервьюера.
-- `data/evidence_criteria.json` — критерии достаточности материала для отдельных выводов.
-- `data/validation_rules.json` — ограничения и принципы интерпретации.
-- `data/procedures.json` — упражнения и процедуры из исходного модуля.
+- `mentorship_knowledge_base/knowledge_base/1_concepts/concepts.json` — понятия и определения.
+- `mentorship_knowledge_base/knowledge_base/2_procedures/stages.json` — 15 шагов реконструированного протокола.
+- `mentorship_knowledge_base/knowledge_base/4_questions_and_examples/questions.json` — стартовый банк вопросов для интервьюера.
+- `mentorship_knowledge_base/knowledge_base/3_rules/evidence_criteria.json` — критерии достаточности материала для отдельных выводов.
+- `mentorship_knowledge_base/knowledge_base/3_rules/validation_rules.json` — ограничения и принципы интерпретации.
+- `mentorship_knowledge_base/knowledge_base/2_procedures/procedures.json` — упражнения и процедуры из исходного модуля.
 - `metadata/source.json` — происхождение и статус материала.
 
 ## Важное разделение источников
