@@ -64,7 +64,7 @@ def main():
             raise RuntimeError(f'{key} не настроен в локальном .env')
         secrets.append(value)
         os.environ[key]=value
-    for key in ['ANALYST_MODEL','INTERVIEWER_MODEL','GUARD_DEVICE']:
+    for key in ['ANALYST_MODEL','ANALYST_PROVIDER','INTERVIEWER_MODEL','GUARD_DEVICE']:
         if env.get(key):os.environ[key]=env[key]
     models={'analyst':os.getenv('ANALYST_MODEL','gemma-4-26b-a4b-it'),
             'interviewer':os.getenv('INTERVIEWER_MODEL','openai/gpt-oss-120b')}
@@ -106,6 +106,8 @@ def main():
     providers={
         'analyst':('https://generativelanguage.googleapis.com/v1beta/openai/','GEMINI_API_KEY'),
         'interviewer':('https://api.groq.com/openai/v1','GROQ_API_KEY')}
+    if os.getenv('ANALYST_PROVIDER', 'google') == 'groq':
+        providers['analyst'] = providers['interviewer']
     available={}
     selected_providers = {'analyst':providers['analyst']} if args.analyst_retry else providers
     for role,(base,key) in selected_providers.items():

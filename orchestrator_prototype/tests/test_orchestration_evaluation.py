@@ -82,6 +82,17 @@ class EvaluationIntegrationTests(unittest.TestCase):
         events = [json.loads(line) for line in self.log_file.read_text().splitlines()]
         return [e for e in events if e['event']==kind] if kind else events
 
+    def test_unknown_missing_target_stops_before_interviewer_and_map(self):
+        self.targets = ['professional_action', 'PRIVATE_UNKNOWN_TARGET']
+        self.make_hypothesis = True
+        result = self.invoke()
+        self.assertEqual(result['pipeline_error'], 'analyst_targets_error')
+        self.assertIsNone(result['hypothesis'])
+        self.assertEqual(self.called['interviewer'], 0)
+        self.assertEqual(module.cartographer.load_map(self.session), {})
+        self.assertFalse(self.events('missing_targets_validation')[0]['accepted'])
+        self.assertNotIn('PRIVATE_UNKNOWN_TARGET', self.log_file.read_text())
+
     def test_valid_tool_executes_and_logs_usage(self):
         result = self.invoke()
         self.assertEqual(result['messages'][-1].content,'Что вы сделали?')
@@ -127,7 +138,7 @@ class EvaluationIntegrationTests(unittest.TestCase):
         self.assertNotEqual(result['messages'][-1].content,'PRIVATE_QUESTION')
 
     def test_free_allowed_for_uncovered_target(self):
-        self.targets = ['uncovered_target']
+        self.targets = ['case_evidence']
         self.response = self.tool_reply('ask_free_question',{'text':'Что осталось непонятным?'})
         result = self.invoke()
         self.assertTrue(result['last_tool_result']['model_call_accepted'])
@@ -135,7 +146,7 @@ class EvaluationIntegrationTests(unittest.TestCase):
         self.assertEqual(result['messages'][-1].content,'Что осталось непонятным?')
 
     def test_missing_call_fallback_to_stage_without_candidates(self):
-        self.targets = ['uncovered_target']
+        self.targets = ['case_evidence']
         self.response.tool_calls = []
         result = self.invoke()
         self.assertEqual(result['last_tool_result']['source'],'fallback')

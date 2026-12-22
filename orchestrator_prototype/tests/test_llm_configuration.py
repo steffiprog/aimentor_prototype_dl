@@ -28,3 +28,11 @@ class ModelConfigurationTests(unittest.TestCase):
             llm.interviewer_llm()
         self.assertEqual(factory.call_args.kwargs['model'],'openai/gpt-oss-120b')
         self.assertEqual(factory.call_args.kwargs['reasoning_effort'],'low')
+
+    def test_analyst_groq_uses_groq_endpoint_and_key(self):
+        llm.analyst_llm.cache_clear()
+        with patch.dict('os.environ', {'ANALYST_PROVIDER':'groq', 'ANALYST_MODEL':'openai/gpt-oss-120b', 'GROQ_API_KEY':'test-groq-key'}), patch.object(llm, 'ChatOpenAI') as factory:
+            llm.analyst_llm()
+        self.assertEqual(factory.call_args.kwargs['base_url'], 'https://api.groq.com/openai/v1')
+        self.assertEqual(factory.call_args.kwargs['api_key'], 'test-groq-key')
+        self.assertEqual(factory.call_args.kwargs['model'], 'openai/gpt-oss-120b')
